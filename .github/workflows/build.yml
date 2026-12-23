@@ -1,0 +1,45 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Compile
+        run: |
+          echo "sha=$GITHUB_SHA" > status.txt
+          if gradle build --stacktrace > build.log 2>&1; then echo "compile=ok" >> status.txt; else echo "compile=FAIL" >> status.txt; exit 1; fi
+      - name: Add the datapack part
+        run: |
+          JAR=$(ls build/libs/*.jar | head -1)
+          if git fetch -q --depth 1 origin datapack 2>/dev/null; then
+            git show FETCH_HEAD:nameless-data.jar > data.jar
+            python3 ci/merge.py data.jar "$JAR" final.jar
+            echo "merge=ok" >> status.txt
+          else
+            cp "$JAR" final.jar
+            echo "merge=nodata" >> status.txt
+          fi
+      - name: Dedicated server test
+        run: bash ci/servertest.sh final.jar
+      - name: Publish results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ci/publish.sh
