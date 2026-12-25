@@ -12,7 +12,9 @@ import java.util.Random;
 
 /** Screen effects asked for by the server (/nameless fx ...). */
 public final class ClientFx {
-    private static int glitch, error, errorLen, purple;
+    private static int glitch, error, errorLen, purple, blackout, blackoutLen, timer, timerTtl;
+    private static int meltdown, meltdownLen, theend, theendLen;
+    private static final Random RND = new Random();
     private static boolean kick;
     private static long time;
 
@@ -37,14 +39,28 @@ public final class ClientFx {
                 sound("glitch.error", 1.0F);
             }
             case "purple" -> purple = ticks;
-            case "crash" -> mc.setScreen(new CrashScreen(Math.max(40, ticks)));
+            case "blackout" -> {
+                blackout = blackoutLen = Math.max(1, ticks);
+                sound("blackout", 1.0F);
+            }
+            case "timer" -> {
+                timer = ticks;
+                timerTtl = 60;
+            }
+            case "crash" -> mc.setScreen(new CrashScreen(Math.max(40, ticks), false));
+            case "meltdown" -> {
+                // the story is over (or failed): the next start of the game has a normal menu again
+                Corrupt.set(false);
+                timer = 0;
+                meltdown = meltdownLen = Math.max(100, ticks);
+                sound("glitch.error", 0.8F);
+            }
+            case "theend" -> theend = theendLen = Math.max(120, ticks);
             case "kick" -> kick = true;
             case "corrupt" -> Corrupt.set(true);
             case "restore" -> {
                 Corrupt.set(false);
-                glitch = 0;
-                error = 0;
-                purple = 0;
+                clear();
             }
             default -> { }
         }
@@ -64,14 +80,52 @@ public final class ClientFx {
         }
     }
 
+    private static void clear() {
+        glitch = 0;
+        error = 0;
+        purple = 0;
+        blackout = 0;
+        timer = 0;
+        meltdown = 0;
+        theend = 0;
+    }
+
     static void tick() {
         time++;
-        if (glitch > 0) glitch--;
-        if (error > 0) error--;
-        if (purple > 0) purple--;
+        Minecraft client = Minecraft.getInstance();
         if (kick) {
             kick = false;
             kickNow();
+            return;
+        }
+        if (client.level == null) {
+            clear();
+            return;
+        }
+        if (client.isPaused()) {
+            return;
+        }
+        if (theend > 0) theend--;
+        if (meltdown > 0) melt(client);
+        if (glitch > 0) glitch--;
+        if (error > 0) error--;
+        if (purple > 0) purple--;
+        if (blackout > 0) blackout--;
+        if (timerTtl > 0 && --timerTtl == 0) timer = 0;
+    }
+
+    /** The game falls apart: glitches get longer and louder, then it "crashes" and really closes. */
+    private static void melt(Minecraft mc) {
+        meltdown--;
+        float p = 1.0F - meltdown / (float) meltdownLen;
+        if (RND.nextFloat() < 0.04F + 0.35F * p * p) {
+            glitch = Math.max(glitch, 3 + RND.nextInt(6 + (int) (28 * p)));
+        }
+        if (meltdown % Math.max(5, (int) (34 * (1.0F - p))) == 0) {
+            sound(p > 0.55F && RND.nextBoolean() ? "glitch.error" : "glitch.burst", 0.6F + RND.nextFloat() * (0.3F + p));
+        }
+        if (meltdown == 0) {
+            mc.setScreen(new CrashScreen(90, true));
         }
     }
 
@@ -106,6 +160,88 @@ public final class ClientFx {
         if (error > 0) {
             errorFill(g, w, h, 1.0F - error / (float) errorLen);
         }
+        if (meltdown > 0) {
+            float p = 1.0F - meltdown / (float) meltdownLen;
+            if (p > 0.3F) {
+                errorFill(g, w, h, (p - 0.3F) / 0.7F);
+            }
+            if (p > 0.6F && RND.nextInt(9) == 0) {
+                g.fill(0, 0, w, h, RND.nextBoolean() ? 0x99F700F2 : 0xCC000000);
+            }
+        }
+        if (theend > 0) {
+            theEnd(g, w, h);
+        } else if (blackout > 0) {
+            blackScreen(g, w, h);
+        } else if (timer > 0) {
+            clock(g, w / 2, 24, 2.0F);
+        }
+    }
+
+    /** Black screen, the last words typed out letter by letter. */
+    private static void theEnd(GuiGraphics g, int w, int h) {
+        int age = theendLen - theend;
+        int fade = theend < 40 ? theend * 255 / 40 : 255;
+        g.fill(0, 0, w, h, fade << 24);
+        if (age < 40 || fade < 16) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        String full = "THE END...";
+        String s = full.substring(0, Math.min(full.length(), (age - 40) / 7));
+        g.pose().pushPose();
+        g.pose().translate(w / 2.0F, h / 2.0F - 16, 0.0F);
+        g.pose().scale(4.0F, 4.0F, 1.0F);
+        g.drawString(mc.font, s, -mc.font.width(full) / 2, 0, fade << 24 | 0xFFFFFF, false);
+        g.pose().popPose();
+        if (age > 150) {
+            g.drawCenteredString(mc.font, "He is not missing anymore.", w / 2, h / 2 + 28, fade << 24 | 0x9A8AB0);
+        }
+    }
+
+    /** The screen after coming back: black, broken noise, the countdown appearing out of it. */
+    private static void blackScreen(GuiGraphics g, int w, int h) {
+        int age = blackoutLen - blackout;
+        int alpha = blackout < 20 ? blackout * 12 : 255;
+        g.fill(0, 0, w, h, alpha << 24);
+        Random r = new Random(time / 2);
+        if (r.nextInt(5) == 0 || age % 40 < 4) {
+            bars(g, w, h, time, age % 40 < 4 ? 14 : 4);
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (age > 40 && age < 90) {
+            g.drawCenteredString(mc.font, "do you remember me?", w / 2, h / 2 - 4, 0xFF9030A0);
+        }
+        if (age > 90 && timer > 0) {
+            clock(g, w / 2, h / 2 - 20, age < 100 ? 6.0F : 5.0F);
+            if (age > 130) {
+                g.drawCenteredString(mc.font, "YOU HAVE TWO DAYS", w / 2, h / 2 + 32, 0xFFFF55FF);
+            }
+        }
+    }
+
+    private static void clock(GuiGraphics g, int x, int y, float scale) {
+        Minecraft mc = Minecraft.getInstance();
+        String s = String.format("%02d:%02d", timer / 60, timer % 60);
+        Random r = new Random(time / 3);
+        if (r.nextInt(14) == 0) {
+            char[] c = s.toCharArray();
+            String junk = "#?%8B\u2592\u2593";
+            c[r.nextInt(c.length)] = junk.charAt(r.nextInt(junk.length()));
+            s = new String(c);
+        }
+        int shake = timer <= 60 ? r.nextInt(3) - 1 : (r.nextInt(30) == 0 ? r.nextInt(5) - 2 : 0);
+        g.pose().pushPose();
+        g.pose().translate(x + shake, y, 0.0F);
+        g.pose().scale(scale, scale, 1.0F);
+        int half = mc.font.width(s) / 2;
+        g.drawString(mc.font, s, -half - 1, 0, 0xFF00E5FF, false);
+        g.drawString(mc.font, s, -half + 1, 0, 0xFFFF00DD, false);
+        g.drawString(mc.font, s, -half, 0, timer <= 300 ? 0xFFFF3030 : 0xFFFFFFFF, false);
+        if (r.nextInt(10) == 0) {
+            g.fill(-half - 3, r.nextInt(8), half + 3, r.nextInt(8) + 1, 0x88000000);
+        }
+        g.pose().popPose();
     }
 
     static void missing(GuiGraphics g, int x, int y, int s) {

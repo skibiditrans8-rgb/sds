@@ -18,11 +18,13 @@ public class CrashScreen extends Screen {
             "  at it.grins.Behind.you(Behind.java:666)",
             "  ... 13 more"};
     private final Random rnd = new Random();
+    private final boolean closes;
     private int left, age;
 
-    public CrashScreen(int ticks) {
+    public CrashScreen(int ticks, boolean closes) {
         super(Component.literal("Crash"));
         left = ticks;
+        this.closes = closes;
     }
 
     @Override
@@ -39,6 +41,11 @@ public class CrashScreen extends Screen {
     public void tick() {
         age++;
         if (--left <= 0) {
+            if (closes) {
+                // a clean shutdown (like closing the window): the world is saved normally
+                minecraft.stop();
+                return;
+            }
             ClientFx.startGlitch(25);
             ClientFx.sound("glitch.burst", 1.0F);
             minecraft.setScreen(null);

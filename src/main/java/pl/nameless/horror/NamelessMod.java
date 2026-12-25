@@ -40,6 +40,7 @@ public class NamelessMod {
         bus.addListener(this::tabs);
         Net.register();
         MinecraftForge.EVENT_BUS.addListener(NamelessCommands::register);
+        MinecraftForge.EVENT_BUS.addListener(Timer::tick);
         LOG.info("Nameless: Java part loaded");
     }
 

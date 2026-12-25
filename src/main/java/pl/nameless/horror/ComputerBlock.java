@@ -2,6 +2,7 @@ package pl.nameless.horror;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -48,6 +49,11 @@ public class ComputerBlock extends HorizontalDirectionalBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         if (!level.isClientSide && placer instanceof Player p) {
             p.addTag("nameless.pc");          // the datapack stops re-giving the computer after a death
+            // remember where it stands, so that a fresh start can take it away
+            CompoundTag keep = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            keep.putLong("nameless_pc", pos.asLong());
+            keep.putString("nameless_pc_dim", level.dimension().location().toString());
+            p.getPersistentData().put(Player.PERSISTED_NBT_TAG, keep);
         }
     }
 

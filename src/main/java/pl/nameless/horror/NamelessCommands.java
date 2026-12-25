@@ -8,13 +8,23 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
 /**
- * /nameless fx <players> <glitch|error|crash|kick|corrupt|restore|purple> [ticks]
+ * /nameless fx <players> <glitch|error|crash|kick|corrupt|restore|purple|blackout|timer|meltdown|theend> [ticks]
  * /nameless launch <players> <strength> <up>   (knocks players away from where the command runs)
+ * /nameless newgame <players>                  (empty inventory, world spawn, first morning)
  */
 public final class NamelessCommands {
     public static void register(RegisterCommandsEvent e) {
@@ -27,7 +37,54 @@ public final class NamelessCommands {
                 .then(Commands.literal("launch").then(Commands.argument("targets", EntityArgument.players())
                         .then(Commands.argument("strength", DoubleArgumentType.doubleArg(0, 10))
                                 .then(Commands.argument("up", DoubleArgumentType.doubleArg(-5, 5))
-                                        .executes(NamelessCommands::launch))))));
+                                        .executes(NamelessCommands::launch)))))
+                .then(Commands.literal("newgame").then(Commands.argument("targets", EntityArgument.players())
+                        .executes(NamelessCommands::newGame))));
+    }
+
+    /** "Everything resets": the player starts again like in a new world. */
+    private static int newGame(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        MinecraftServer server = c.getSource().getServer();
+        ServerLevel overworld = server.overworld();
+        BlockPos spawn = overworld.getSharedSpawnPos();
+        overworld.getChunkAt(spawn);
+        int y = overworld.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                spawn.getX(), spawn.getZ());
+        int n = 0;
+        for (ServerPlayer p : EntityArgument.getPlayers(c, "targets")) {
+            removeComputer(server, p);
+            p.getInventory().clearContent();
+            p.getEnderChestInventory().clearContent();
+            p.setExperienceLevels(0);
+            p.setExperiencePoints(0);
+            p.removeAllEffects();
+            p.setHealth(p.getMaxHealth());
+            p.getFoodData().setFoodLevel(20);
+            p.setRespawnPosition(Level.OVERWORLD, null, 0.0F, false, false);
+            p.teleportTo(overworld, spawn.getX() + 0.5, y, spawn.getZ() + 0.5, p.getYRot(), 0.0F);
+            p.removeTag("nameless.pc");
+            n++;
+        }
+        overworld.setDayTime(0L);
+        return n;
+    }
+
+    private static void removeComputer(MinecraftServer server, ServerPlayer p) {
+        CompoundTag keep = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        if (!keep.contains("nameless_pc")) {
+            return;
+        }
+        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION,
+                new ResourceLocation(keep.getString("nameless_pc_dim"))));
+        if (level != null) {
+            BlockPos at = BlockPos.of(keep.getLong("nameless_pc"));
+            level.getChunkAt(at);
+            if (level.getBlockState(at).is(NamelessMod.COMPUTER.get())) {
+                level.removeBlock(at, false);
+            }
+        }
+        keep.remove("nameless_pc");
+        keep.remove("nameless_pc_dim");
     }
 
     private static int fx(CommandContext<CommandSourceStack> c, int ticks) throws CommandSyntaxException {
