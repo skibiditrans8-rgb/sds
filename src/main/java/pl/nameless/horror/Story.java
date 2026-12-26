@@ -19,6 +19,13 @@ public final class Story {
         return sb.getOrCreatePlayerScore(name, o).getScore();
     }
 
+    /** After the first boss (until the story is over) "Open to LAN" would let cheats in: it is refused. */
+    public static boolean cheatsLocked(MinecraftServer s) {
+        int chapter = score(s, "#chapter", "bz.state");
+        // the bad ending asks the player to reset with a command, so cheats stay possible there
+        return chapter >= 11 && chapter <= 13 && !(chapter == 11 && score(s, "#ending", "bz.var") == 3);
+    }
+
     static int disk(ItemStack s) {
         return s.hasTag() ? s.getTag().getInt("nameless_disk") : 0;
     }

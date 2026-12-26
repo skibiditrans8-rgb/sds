@@ -1,1 +1,17 @@
 list
+forceload add 0 0 127 127
+summon minecraft:marker 40 -32 40 {Tags:["bz.t"]}
+scoreboard players set #d1x bz.var 60
+scoreboard players set #d1z bz.var 60
+fill 60 -32 60 60 -27 60 minecraft:oak_log
+fill 58 -28 58 62 -26 62 minecraft:oak_leaves replace minecraft:air
+execute as @e[type=marker,tag=bz.t] at @s run function nameless:ch12/make1
+scoreboard players get #built1 bz.var
+execute as @e[type=marker,tag=bz.site1] run data get entity @s Pos
+execute if block 60 -41 59 minecraft:ladder run say LADDER_OK
+scoreboard players set #d2x bz.var 90
+scoreboard players set #d2z bz.var 90
+fill 84 -33 84 96 -33 96 minecraft:water
+execute as @e[type=marker,tag=bz.t] at @s run function nameless:ch12/make2
+scoreboard players get #built2 bz.var
+execute as @e[type=marker,tag=bz.site2] run data get entity @s Pos

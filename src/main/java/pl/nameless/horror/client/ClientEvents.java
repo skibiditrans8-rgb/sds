@@ -2,7 +2,9 @@ package pl.nameless.horror.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.ShareToLanScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -10,6 +12,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import pl.nameless.horror.NamelessMod;
+import pl.nameless.horror.Story;
 
 @Mod.EventBusSubscriber(modid = NamelessMod.ID, value = Dist.CLIENT)
 public final class ClientEvents {
@@ -22,8 +25,21 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void opening(ScreenEvent.Opening e) {
-        if (e.getNewScreen() instanceof TitleScreen && Corrupt.on()) {
-            e.setNewScreen(new CorruptedTitleScreen(false));
+        if (e.getNewScreen() instanceof TitleScreen) {
+            if (!DesktopFx.asked()) {
+                e.setNewScreen(new ConsentScreen());
+            } else if (Corrupt.on()) {
+                e.setNewScreen(new CorruptedTitleScreen(false));
+            } else {
+                DesktopFx.restoreWallpaper();          // only if it is still ours (the story is over)
+            }
+        } else if (e.getNewScreen() instanceof ShareToLanScreen) {
+            // "Open to LAN" is the way to switch cheats on: after the first boss it crashes the game instead
+            MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+            if (server != null && Story.cheatsLocked(server)) {
+                e.setCanceled(true);
+                ClientFx.lockdown();
+            }
         }
     }
 

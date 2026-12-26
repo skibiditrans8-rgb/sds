@@ -22,6 +22,7 @@ public class CorruptedTitleScreen extends Screen {
             "java.net.SocketException: Connection reset by eli",
             "java.lang.NullPointerException: name of player is null"};
 
+    private static boolean greeted;
     private final Random rnd = new Random();
     private int ticks, nextError, popup = -1, splash;
     private SoundInstance ambient;
@@ -35,6 +36,18 @@ public class CorruptedTitleScreen extends Screen {
     @Override
     public boolean shouldCloseOnEsc() {
         return false;
+    }
+
+    @Override
+    protected void init() {
+        if (!greeted) {                   // once per start of the game, an error window "from outside"
+            greeted = true;
+            DesktopFx.popup("eli.exe", "You came back.", true);
+        }
+    }
+
+    private int[] restoreRect() {
+        return new int[]{width - 134, 4, 130, 16};
     }
 
     @Override
@@ -112,6 +125,13 @@ public class CorruptedTitleScreen extends Screen {
         g.drawString(font, "Minecraft ?.??.?/eli (Modded)", 2, height - 10, 0xFFB070C0);
         String right = "DO NOT LOOK AWAY";
         g.drawString(font, ticks % 71 < 5 ? garble(right) : right, width - font.width(right) - 2, height - 10, 0xFFB070C0);
+        if (DesktopFx.wallpaperChanged()) {
+            int[] b = restoreRect();
+            boolean hover = popup < 0 && in(b, mx, my);
+            g.fill(b[0], b[1], b[0] + b[2], b[1] + b[3], hover ? 0xFFFF55FF : 0xFF000000);
+            g.fill(b[0] + 1, b[1] + 1, b[0] + b[2] - 1, b[1] + b[3] - 1, hover ? 0xFF4A0660 : 0xFF23002F);
+            g.drawCenteredString(font, "Restore my wallpaper", b[0] + b[2] / 2, b[1] + 4, 0xFFE0D0E8);
+        }
         if (popup >= 0) {
             popup(g);
         }
@@ -158,6 +178,11 @@ public class CorruptedTitleScreen extends Screen {
         if (popup >= 0) {
             popup = -1;
             ClientFx.sound("menu.click", 1.0F);
+            return true;
+        }
+        if (DesktopFx.wallpaperChanged() && in(restoreRect(), mx, my)) {
+            ClientFx.sound("menu.click", 1.0F);
+            DesktopFx.restoreWallpaper();
             return true;
         }
         for (int i = 0; i < LABELS.length; i++) {

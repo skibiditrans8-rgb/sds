@@ -19,12 +19,19 @@ public class CrashScreen extends Screen {
             "  ... 13 more"};
     private final Random rnd = new Random();
     private final boolean closes;
+    private final String comment, description;
     private int left, age;
 
     public CrashScreen(int ticks, boolean closes) {
+        this(ticks, closes, "// Why did you look away?", "Description: Ticking entity ELI");
+    }
+
+    public CrashScreen(int ticks, boolean closes, String comment, String description) {
         super(Component.literal("Crash"));
         left = ticks;
         this.closes = closes;
+        this.comment = comment;
+        this.description = description;
     }
 
     @Override
@@ -43,6 +50,7 @@ public class CrashScreen extends Screen {
         if (--left <= 0) {
             if (closes) {
                 // a clean shutdown (like closing the window): the world is saved normally
+                DesktopFx.stopShake();
                 minecraft.stop();
                 return;
             }
@@ -60,8 +68,8 @@ public class CrashScreen extends Screen {
         int shake = left < 15 ? rnd.nextInt(7) - 3 : 0;
         x += shake;
         g.drawString(font, "---- Minecraft Crash Report ----", x, y, 0xFFFFFFFF, false);
-        g.drawString(font, "// Why did you look away?", x, y + 12, 0xFF888888, false);
-        g.drawString(font, "Description: Ticking entity ELI", x, y + 30, 0xFFFFFFFF, false);
+        g.drawString(font, comment, x, y + 12, 0xFF888888, false);
+        g.drawString(font, description, x, y + 30, 0xFFFFFFFF, false);
         int shown = Math.min(TRACE.length, 1 + age / 3);
         for (int i = 0; i < shown; i++) {
             g.drawString(font, font.plainSubstrByWidth(TRACE[i], width - x - 6), x, y + 48 + i * 11,

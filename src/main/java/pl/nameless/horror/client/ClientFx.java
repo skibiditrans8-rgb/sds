@@ -15,7 +15,7 @@ public final class ClientFx {
     private static int glitch, error, errorLen, purple, blackout, blackoutLen, timer, timerTtl;
     private static int meltdown, meltdownLen, theend, theendLen;
     private static final Random RND = new Random();
-    private static boolean kick;
+    private static boolean kick, afterBoss1;
     private static long time;
 
     public static SimpleSoundInstance instance(String name, float pitch) {
@@ -47,11 +47,28 @@ public final class ClientFx {
                 timer = ticks;
                 timerTtl = 60;
             }
-            case "crash" -> mc.setScreen(new CrashScreen(Math.max(40, ticks), false));
+            case "crash" -> {
+                DesktopFx.shake(Math.max(20, ticks / 2), 18);
+                mc.setScreen(new CrashScreen(Math.max(40, ticks), false));
+            }
+            case "shutdown" -> {
+                // after the first boss: errors, the wallpaper, then the game closes; the menu stays broken
+                Corrupt.set(true);
+                timer = 0;
+                afterBoss1 = true;
+                meltdown = meltdownLen = Math.max(100, ticks);
+                sound("glitch.error", 0.7F);
+            }
+            case "desk" -> {
+                glitch = Math.max(glitch, 8);
+                sound("glitch.burst", 1.2F);
+                DesktopFx.desk();
+            }
             case "meltdown" -> {
                 // the story is over (or failed): the next start of the game has a normal menu again
                 Corrupt.set(false);
                 timer = 0;
+                afterBoss1 = false;
                 meltdown = meltdownLen = Math.max(100, ticks);
                 sound("glitch.error", 0.8F);
             }
@@ -60,10 +77,24 @@ public final class ClientFx {
             case "corrupt" -> Corrupt.set(true);
             case "restore" -> {
                 Corrupt.set(false);
+                DesktopFx.restoreWallpaper();
                 clear();
             }
             default -> { }
         }
+    }
+
+    /** Cheats after the first boss: a glitch, the crash, and the game is gone. */
+    static void lockdown() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.tell(() -> {
+            Corrupt.set(true);
+            sound("glitch.error", 0.6F);
+            sound("glitch.burst", 0.8F);
+            DesktopFx.popup("LANTERN.exe - Access denied", "Cheats are disabled.\n\nHe does not play fair either.", false);
+            DesktopFx.shake(60, 40);
+            mc.setScreen(new CrashScreen(70, true, "// You can not cheat him.", "Description: cheats were blocked"));
+        });
     }
 
     static void startGlitch(int ticks) {
@@ -92,6 +123,7 @@ public final class ClientFx {
 
     static void tick() {
         time++;
+        DesktopFx.tick();                 // the shaking window goes on (and goes back) even in a menu
         Minecraft client = Minecraft.getInstance();
         if (kick) {
             kick = false;
@@ -102,11 +134,11 @@ public final class ClientFx {
             clear();
             return;
         }
+        if (meltdown > 0) melt(client);   // even if an error window took the focus and paused the game
         if (client.isPaused()) {
             return;
         }
         if (theend > 0) theend--;
-        if (meltdown > 0) melt(client);
         if (glitch > 0) glitch--;
         if (error > 0) error--;
         if (purple > 0) purple--;
@@ -118,6 +150,26 @@ public final class ClientFx {
     private static void melt(Minecraft mc) {
         meltdown--;
         float p = 1.0F - meltdown / (float) meltdownLen;
+        int age = meltdownLen - meltdown;
+        if (afterBoss1) {
+            if (age == meltdownLen / 5) {
+                DesktopFx.errorWallpaper();
+            } else if (age == meltdownLen * 2 / 5) {
+                DesktopFx.popup("LANTERN.exe - Application Error", "eli.exe has stopped working.\nThe world could not be saved from him.", false);
+            } else if (age == meltdownLen * 3 / 5) {
+                DesktopFx.shake(meltdownLen - age + 90, 34);
+                DesktopFx.popup("eli.exe", "He remembers you now.", true);
+            } else if (age == meltdownLen * 4 / 5) {
+                DesktopFx.popup("LANTERN.exe - Fatal Error", "The door is open.\nIt can not be closed.", false);
+            }
+        } else {
+            if (age == meltdownLen * 2 / 5) {
+                DesktopFx.restoreWallpaper();
+            } else if (age == meltdownLen / 2) {
+                DesktopFx.shake(meltdownLen - age + 90, 34);
+                DesktopFx.popup("LANTERN.exe", "Process eli.exe was terminated.\nThank you for remembering his name.", true);
+            }
+        }
         if (RND.nextFloat() < 0.04F + 0.35F * p * p) {
             glitch = Math.max(glitch, 3 + RND.nextInt(6 + (int) (28 * p)));
         }
@@ -215,7 +267,7 @@ public final class ClientFx {
         if (age > 90 && timer > 0) {
             clock(g, w / 2, h / 2 - 20, age < 100 ? 6.0F : 5.0F);
             if (age > 130) {
-                g.drawCenteredString(mc.font, "YOU HAVE TWO DAYS", w / 2, h / 2 + 32, 0xFFFF55FF);
+                g.drawCenteredString(mc.font, "YOU HAVE THREE DAYS", w / 2, h / 2 + 32, 0xFFFF55FF);
             }
         }
     }
