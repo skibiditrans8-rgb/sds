@@ -15,7 +15,9 @@ public class ConsentScreen extends Screen {
             "",
             "- show fake system error windows on your computer",
             "- shake the Minecraft window and make it fly around",
+            "- minimize the game and play a slideshow of errors on your desktop",
             "- change your desktop wallpaper to a broken one (Windows)",
+            "- show a FAKE blue screen that goes away by itself",
             "- close the game on purpose and break the main menu",
             "",
             "It never deletes, steals or sends your files.",
@@ -57,7 +59,7 @@ public class ConsentScreen extends Screen {
         g.drawCenteredString(font, "DISCLAIMER", 0, 0, 0xFFFF55FF);
         g.pose().popPose();
         g.drawCenteredString(font, "NAMELESS - horror mod", width / 2, 34, 0xFF9B7BB0);
-        int y = Math.max(48, height / 2 - 68);
+        int y = Math.max(46, height / 2 - 80);
         for (String line : TEXT) {
             // "!" = the important line (red), "?" = the warning (orange)
             int color = line.startsWith("!") ? 0xFFFF4A4A : line.startsWith("?") ? 0xFFFFB060 : 0xFFE0D0E8;

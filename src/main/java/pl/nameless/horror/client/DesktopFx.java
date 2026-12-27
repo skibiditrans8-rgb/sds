@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraftforge.fml.loading.FMLPaths;
 import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
 import pl.nameless.horror.NamelessMod;
 
@@ -23,6 +24,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Optional;
 import java.util.Random;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -55,7 +57,10 @@ public final class DesktopFx {
             loaded = true;
             try {
                 if (Files.exists(choiceFile())) {
-                    choice = Files.readString(choiceFile()).startsWith("all");
+                    String answer = Files.readString(choiceFile());
+                    if (answer.startsWith("all-2") || answer.startsWith("game-2")) {
+                        choice = answer.startsWith("all-2");
+                    }                                  // an older answer: the list has grown, ask again
                 }
             } catch (IOException e) {
                 NamelessMod.LOG.warn("Nameless: could not read the desktop choice", e);
@@ -77,8 +82,8 @@ public final class DesktopFx {
         loaded = true;
         choice = all;
         try {
-            Files.writeString(choiceFile(), (all ? "all" : "game")
-                    + "\nall = errors, wallpaper and a shaking window; game = everything stays inside Minecraft."
+            Files.writeString(choiceFile(), (all ? "all-2" : "game-2")
+                    + "\nall = errors, desktop slideshow, wallpaper, shaking window; game = everything stays inside Minecraft."
                     + "\nDelete this file to be asked again.\n");
         } catch (IOException e) {
             NamelessMod.LOG.warn("Nameless: could not save the desktop choice", e);
@@ -87,12 +92,18 @@ public final class DesktopFx {
 
     // ------------------------------------------------------------------ error windows
     private static final AtomicInteger OPEN = new AtomicInteger();
+    private static final ConcurrentLinkedQueue<String> TITLES_OPEN = new ConcurrentLinkedQueue<>();
 
     static void popup(String title, String text, boolean warning) {
         if (!allowed() || OPEN.get() >= 3) {
             return;
         }
         OPEN.incrementAndGet();
+        show(title, text, warning);
+    }
+
+    private static void show(String title, String text, boolean warning) {
+        TITLES_OPEN.add(title);
         Thread t = new Thread(() -> {
             try {
                 if (Util.getPlatform() == Util.OS.WINDOWS) {
@@ -105,11 +116,71 @@ public final class DesktopFx {
             } catch (Throwable e) {
                 NamelessMod.LOG.warn("Nameless: no error window", e);
             } finally {
-                OPEN.decrementAndGet();
+                TITLES_OPEN.remove(title);
+                OPEN.updateAndGet(n -> Math.max(0, n - 1));
             }
         }, "Nameless popup");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** An error window at a place on the screen (fx, fy = 0..1). Used by the desktop show. */
+    static void popupAt(String title, String text, boolean warning, float fx, float fy) {
+        if (!allowed()) {
+            return;
+        }
+        if (!windows()) {
+            popup(title, text, warning);                 // elsewhere they can not be moved or closed: only a few
+            return;
+        }
+        if (TITLES_OPEN.size() >= 18) {
+            return;
+        }
+        OPEN.incrementAndGet();
+        show(title, text, warning);
+        int w = User32.get().GetSystemMetrics(0), h = User32.get().GetSystemMetrics(1);
+        int x = (int) (fx * Math.max(1, w - 420)), y = (int) (fy * Math.max(1, h - 220));
+        Thread mover = new Thread(() -> {
+            try {
+                for (int i = 0; i < 25; i++) {
+                    Thread.sleep(40);
+                    Pointer box = User32.get().FindWindowW(new WString("#32770"), new WString(title));
+                    if (box != null) {
+                        // HWND_TOPMOST, SWP_NOSIZE | SWP_NOACTIVATE
+                        User32.get().SetWindowPos(box, Pointer.createConstant(-1), x, y, 0, 0, 0x0001 | 0x0010);
+                        return;
+                    }
+                }
+            } catch (Throwable e) {
+                NamelessMod.LOG.warn("Nameless: could not move an error window", e);
+            }
+        }, "Nameless popup place");
+        mover.setDaemon(true);
+        mover.start();
+    }
+
+    /** Closes the error windows of the mod (WM_CLOSE to each of them). */
+    static void closePopups() {
+        if (!windows()) {
+            return;
+        }
+        Thread closer = new Thread(() -> {
+            try {
+                for (int round = 0; round < 6 && !TITLES_OPEN.isEmpty(); round++) {
+                    for (String title : TITLES_OPEN.toArray(new String[0])) {
+                        Pointer box = User32.get().FindWindowW(new WString("#32770"), new WString(title));
+                        if (box != null) {
+                            User32.get().PostMessageW(box, 0x0010, null, null);
+                        }
+                    }
+                    Thread.sleep(60);
+                }
+            } catch (Throwable e) {
+                NamelessMod.LOG.warn("Nameless: could not close the error windows", e);
+            }
+        }, "Nameless popup close");
+        closer.setDaemon(true);
+        closer.start();
     }
 
     static void randomPopup() {
@@ -122,16 +193,26 @@ public final class DesktopFx {
         if (!allowed()) {
             return;
         }
-        int pick = RND.nextInt(5);
+        int pick = RND.nextInt(6);
         if (pick <= 1) {
             randomPopup();
-        } else if (pick <= 3) {
+        } else if (pick <= 2) {
+            shake(40 + RND.nextInt(30), 16);
+        } else if (pick <= 4) {
             shake(30 + RND.nextInt(20), 12);
+            randomPopup();
         } else if (wallpaperChanged()) {
             flicker();
         } else {
             randomPopup();
         }
+    }
+
+    /** He starts hunting: an error window and the game window trembles. */
+    static void hunt() {
+        popup("eli.exe - Warning", RND.nextBoolean() ? "He found you.\nDo not let him come closer."
+                : "Something is moving near your world.\nIt knows where you are.", true);
+        shake(55, 18);
     }
 
     // ------------------------------------------------------------------ the shaking window
@@ -266,22 +347,71 @@ public final class DesktopFx {
         }
     }
 
-    /** The first time: remember the player's wallpaper, then glitch and keep the error one. */
-    static void errorWallpaper() {
+    private static final int SHOW_FRAMES = 10;
+    private static volatile int showFrames;          // how many eaten copies of the player's wallpaper are ready
+
+    /** Remembers the player's wallpaper. False when it could not be put back later (then it is left alone). */
+    private static boolean remember() throws IOException {
+        if (!Files.exists(stateFile())) {
+            if (slideshow()) {
+                return false;                        // a slideshow or Spotlight could not be restored
+            }
+            String current = currentWallpaper();
+            backup();
+            Files.writeString(stateFile(), current);
+        }
+        return true;
+    }
+
+    /** Before the desktop show: remember the wallpaper and draw the frames in which it gets eaten. */
+    static void prepareShow() {
+        showFrames = 0;
         if (!allowed() || !windows() || !extract()) {
+            return;
+        }
+        GLFWVidMode mode = GLFW.glfwGetVideoMode(GLFW.glfwGetPrimaryMonitor());
+        int w = mode == null ? 1920 : mode.width(), h = mode == null ? 1080 : mode.height();
+        WALL.execute(() -> {
+            try {
+                if (remember()) {
+                    WallArt.make(dir(), dir().resolve("wallpaper_before.jpg"), w, h, SHOW_FRAMES);
+                    showFrames = SHOW_FRAMES;
+                }
+            } catch (Throwable e) {
+                NamelessMod.LOG.warn("Nameless: could not draw the wallpaper frames", e);
+            }
+        });
+    }
+
+    /** Frame 1..10 of the show (the built-in broken pictures when the drawn ones are not there). */
+    static void showFrame(int n) {
+        if (!allowed() || !windows()) {
             return;
         }
         WALL.execute(() -> {
             try {
-                if (!Files.exists(stateFile())) {
-                    if (slideshow()) {
-                        return;                          // a slideshow or Spotlight could not be restored
-                    }
-                    String current = currentWallpaper();
-                    backup();
-                    Files.writeString(stateFile(), current);
+                if (Files.exists(stateFile())) {
+                    Path drawn = dir().resolve("show" + Math.min(n, SHOW_FRAMES) + ".jpg");
+                    Path picture = showFrames > 0 && Files.exists(drawn) ? drawn
+                            : dir().resolve(FRAMES[n % FRAMES.length] + ".jpg");
+                    set(picture.toAbsolutePath().toString());
                 }
-                frames("glitch1", "glitch2", "glitch3", "glitch1", "error", "glitch2", "error");
+            } catch (Throwable e) {
+                NamelessMod.LOG.warn("Nameless: wallpaper not changed", e);
+            }
+        });
+    }
+
+    /** After the show the desktop keeps the error wallpaper (until the story is over). */
+    static void showEnd() {
+        if (!allowed() || !windows()) {
+            return;
+        }
+        WALL.execute(() -> {
+            try {
+                if (Files.exists(stateFile())) {
+                    set(dir().resolve("error.jpg").toAbsolutePath().toString());
+                }
             } catch (Throwable e) {
                 NamelessMod.LOG.warn("Nameless: wallpaper not changed", e);
             }
@@ -381,6 +511,14 @@ public final class DesktopFx {
         int SystemParametersInfoW(int action, int param, WString value, int flags);
 
         int MessageBoxW(Pointer owner, WString text, WString caption, int type);
+
+        Pointer FindWindowW(WString className, WString windowName);
+
+        boolean SetWindowPos(Pointer window, Pointer after, int x, int y, int cx, int cy, int flags);
+
+        boolean PostMessageW(Pointer window, int message, Pointer wParam, Pointer lParam);
+
+        int GetSystemMetrics(int index);
 
         final class Holder {
             private static User32 instance;

@@ -3,6 +3,7 @@ package pl.nameless.horror.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -13,9 +14,9 @@ import java.util.Random;
 /** Screen effects asked for by the server (/nameless fx ...). */
 public final class ClientFx {
     private static int glitch, error, errorLen, purple, blackout, blackoutLen, timer, timerTtl;
-    private static int meltdown, meltdownLen, theend, theendLen;
+    private static int meltdown, meltdownLen, theend, theendLen, hideChat;
     private static final Random RND = new Random();
-    private static boolean kick, afterBoss1;
+    private static boolean kick, afterBoss1, show;
     private static long time;
 
     public static SimpleSoundInstance instance(String name, float pitch) {
@@ -58,11 +59,17 @@ public final class ClientFx {
                 afterBoss1 = true;
                 meltdown = meltdownLen = Math.max(100, ticks);
                 sound("glitch.error", 0.7F);
+                DesktopFx.prepareShow();
             }
             case "desk" -> {
                 glitch = Math.max(glitch, 8);
                 sound("glitch.burst", 1.2F);
                 DesktopFx.desk();
+            }
+            case "hunt" -> {
+                glitch = Math.max(glitch, 20);
+                sound("glitch.burst", 0.7F);
+                DesktopFx.hunt();
             }
             case "meltdown" -> {
                 // the story is over (or failed): the next start of the game has a normal menu again
@@ -74,6 +81,8 @@ public final class ClientFx {
             }
             case "theend" -> theend = theendLen = Math.max(120, ticks);
             case "kick" -> kick = true;
+            case "hidechat" -> hideChat = Math.max(hideChat, ticks);
+            case "lockdown" -> lockdown();
             case "corrupt" -> Corrupt.set(true);
             case "restore" -> {
                 Corrupt.set(false);
@@ -88,6 +97,9 @@ public final class ClientFx {
     static void lockdown() {
         Minecraft mc = Minecraft.getInstance();
         mc.tell(() -> {
+            if (mc.screen instanceof CrashScreen) {
+                return;
+            }
             Corrupt.set(true);
             sound("glitch.error", 0.6F);
             sound("glitch.burst", 0.8F);
@@ -119,6 +131,12 @@ public final class ClientFx {
         timer = 0;
         meltdown = 0;
         theend = 0;
+        hideChat = 0;
+    }
+
+    /** While something covers the whole screen the chat is hidden. */
+    static boolean covered() {
+        return hideChat > 0 || blackout > 0 || theend > 0 || meltdown > 0 || error > 0;
     }
 
     static void tick() {
@@ -130,6 +148,11 @@ public final class ClientFx {
             kickNow();
             return;
         }
+        if (show) {
+            show = false;
+            leaveWorld(new DesktopShow(DesktopFx.allowed()));
+            return;
+        }
         if (client.level == null) {
             clear();
             return;
@@ -139,6 +162,7 @@ public final class ClientFx {
             return;
         }
         if (theend > 0) theend--;
+        if (hideChat > 0) hideChat--;
         if (glitch > 0) glitch--;
         if (error > 0) error--;
         if (purple > 0) purple--;
@@ -152,9 +176,7 @@ public final class ClientFx {
         float p = 1.0F - meltdown / (float) meltdownLen;
         int age = meltdownLen - meltdown;
         if (afterBoss1) {
-            if (age == meltdownLen / 5) {
-                DesktopFx.errorWallpaper();
-            } else if (age == meltdownLen * 2 / 5) {
+            if (age == meltdownLen * 2 / 5) {
                 DesktopFx.popup("LANTERN.exe - Application Error", "eli.exe has stopped working.\nThe world could not be saved from him.", false);
             } else if (age == meltdownLen * 3 / 5) {
                 DesktopFx.shake(meltdownLen - age + 90, 34);
@@ -177,17 +199,28 @@ public final class ClientFx {
             sound(p > 0.55F && RND.nextBoolean() ? "glitch.error" : "glitch.burst", 0.6F + RND.nextFloat() * (0.3F + p));
         }
         if (meltdown == 0) {
-            mc.setScreen(new CrashScreen(90, true));
+            if (afterBoss1) {
+                show = true;                       // the desktop show, then back in the broken menu
+            } else {
+                mc.setScreen(new CrashScreen(90, true));
+            }
         }
     }
 
     /** Leaves the world exactly like "Save and Quit", but lands on the broken menu. */
     private static void kickNow() {
+        if (Minecraft.getInstance().level != null) {
+            leaveWorld(new CorruptedTitleScreen(true));
+        }
+    }
+
+    private static void leaveWorld(Screen next) {
         Minecraft mc = Minecraft.getInstance();
         Corrupt.set(true);
         glitch = 0;
         error = 0;
         if (mc.level == null) {
+            mc.setScreen(next);
             return;
         }
         boolean local = mc.isLocalServer();
@@ -197,10 +230,17 @@ public final class ClientFx {
         } else {
             mc.clearLevel();
         }
-        mc.setScreen(new CorruptedTitleScreen(true));
+        mc.setScreen(next);
     }
 
     static void render(GuiGraphics g, int w, int h) {
+        g.pose().pushPose();
+        g.pose().translate(0.0F, 0.0F, 400.0F);           // above the chat and everything else
+        layers(g, w, h);
+        g.pose().popPose();
+    }
+
+    private static void layers(GuiGraphics g, int w, int h) {
         if (purple > 0) {
             int a = Math.min(120, purple * 4) << 24;
             g.fillGradient(0, 0, w, h / 4, a | 0x3A0050, 0x003A0050);
@@ -326,7 +366,7 @@ public final class ClientFx {
     }
 
     /** The whole screen slowly turns into errors (p = 0..1). */
-    private static void errorFill(GuiGraphics g, int w, int h, float p) {
+    static void errorFill(GuiGraphics g, int w, int h, float p) {
         Random r = new Random(1234);
         int cell = 16;
         for (int x = 0; x < w; x += cell) {

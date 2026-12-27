@@ -1,5 +1,6 @@
 package pl.nameless.horror;
 
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -7,6 +8,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
+import net.minecraftforge.event.CommandEvent;
+
+import java.util.Set;
 
 /** Server side: reads the story scores of the datapack and runs its functions. */
 public final class Story {
@@ -19,11 +23,31 @@ public final class Story {
         return sb.getOrCreatePlayerScore(name, o).getScore();
     }
 
-    /** After the first boss (until the story is over) "Open to LAN" would let cheats in: it is refused. */
+    /** After the first boss (until the story is over) there are no cheats: no "Open to LAN", no commands. */
     public static boolean cheatsLocked(MinecraftServer s) {
         int chapter = score(s, "#chapter", "bz.state");
-        // the bad ending asks the player to reset with a command, so cheats stay possible there
-        return chapter >= 11 && chapter <= 13 && !(chapter == 11 && score(s, "#ending", "bz.var") == 3);
+        return chapter >= 11 && chapter <= 13;
+    }
+
+    /** The harmless commands that keep working (/trigger is the help of the mod). */
+    private static final Set<String> ALLOWED = Set.of("trigger", "help", "msg", "tell", "w", "me", "teammsg", "tm");
+    /** Set while the mod itself runs a command in the name of the player. */
+    private static boolean internal;
+
+    static void command(CommandEvent e) {
+        CommandSourceStack source = e.getParseResults().getContext().getSource();
+        if (internal || !(source.getEntity() instanceof ServerPlayer p) || !cheatsLocked(p.server)) {
+            return;
+        }
+        String line = e.getParseResults().getReader().getString().trim();
+        if (line.startsWith("/")) {
+            line = line.substring(1);
+        }
+        if (ALLOWED.contains(line.split(" ", 2)[0])) {
+            return;
+        }
+        e.setCanceled(true);
+        Net.send(p, new Net.Fx("lockdown", 0));
     }
 
     static int disk(ItemStack s) {
@@ -76,8 +100,13 @@ public final class Story {
                     inv.setItem(i, ItemStack.EMPTY);
                 }
             }
-            p.server.getCommands().performPrefixedCommand(
-                    p.createCommandSourceStack().withPermission(2).withSuppressedOutput(), "function nameless:ch13/open");
+            internal = true;
+            try {
+                p.server.getCommands().performPrefixedCommand(
+                        p.createCommandSourceStack().withPermission(2).withSuppressedOutput(), "function nameless:ch13/open");
+            } finally {
+                internal = false;
+            }
         }
         Net.send(p, new Net.Reply(code, mask));
     }

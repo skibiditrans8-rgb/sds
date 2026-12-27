@@ -7,7 +7,9 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -40,6 +42,13 @@ public final class ClientEvents {
                 e.setCanceled(true);
                 ClientFx.lockdown();
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void overlay(RenderGuiOverlayEvent.Pre e) {
+        if (ClientFx.covered() && e.getOverlay().id().equals(VanillaGuiOverlay.CHAT_PANEL.id())) {
+            e.setCanceled(true);
         }
     }
 
