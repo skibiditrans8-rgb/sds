@@ -9,7 +9,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraftforge.event.CommandEvent;
+import net.minecraftforge.fml.loading.FMLPaths;
 
+import java.nio.file.Files;
 import java.util.Set;
 
 /** Server side: reads the story scores of the datapack and runs its functions. */
@@ -25,6 +27,9 @@ public final class Story {
 
     /** After the first boss (until the story is over) there are no cheats: no "Open to LAN", no commands. */
     public static boolean cheatsLocked(MinecraftServer s) {
+        if (Files.exists(FMLPaths.CONFIGDIR.get().resolve("nameless_testing.txt"))) {
+            return false;                              // switch for testing the mod
+        }
         int chapter = score(s, "#chapter", "bz.state");
         return chapter >= 11 && chapter <= 13;
     }

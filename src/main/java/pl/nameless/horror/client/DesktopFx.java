@@ -196,7 +196,7 @@ public final class DesktopFx {
         int pick = RND.nextInt(6);
         if (pick <= 1) {
             randomPopup();
-        } else if (pick <= 2) {
+        } else if (pick <= 3) {
             shake(40 + RND.nextInt(30), 16);
         } else if (pick <= 4) {
             shake(30 + RND.nextInt(20), 12);
@@ -210,8 +210,10 @@ public final class DesktopFx {
 
     /** He starts hunting: an error window and the game window trembles. */
     static void hunt() {
-        popup("eli.exe - Warning", RND.nextBoolean() ? "He found you.\nDo not let him come closer."
-                : "Something is moving near your world.\nIt knows where you are.", true);
+        if (RND.nextBoolean()) {
+            popup("eli.exe - Warning", RND.nextBoolean() ? "He found you.\nDo not let him come closer."
+                    : "Something is moving near your world.\nIt knows where you are.", true);
+        }
         shake(55, 18);
     }
 
