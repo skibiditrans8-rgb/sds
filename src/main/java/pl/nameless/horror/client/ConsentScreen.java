@@ -17,7 +17,8 @@ public class ConsentScreen extends Screen {
             "- shake the Minecraft window and make it fly around",
             "- minimize the game and play a slideshow of errors on your desktop",
             "- change your desktop wallpaper to a broken one (Windows)",
-            "- show a FAKE blue screen that goes away by itself",
+            "- show a FAKE blue screen that looks like a real crash",
+            "  (it goes away by itself after a few seconds, Esc closes it)",
             "- close the game on purpose and break the main menu",
             "",
             "It never deletes, steals or sends your files.",
@@ -59,7 +60,16 @@ public class ConsentScreen extends Screen {
         g.drawCenteredString(font, "DISCLAIMER", 0, 0, 0xFFFF55FF);
         g.pose().popPose();
         g.drawCenteredString(font, "NAMELESS - horror mod", width / 2, 34, 0xFF9B7BB0);
-        int y = Math.max(46, height / 2 - 80);
+        int need = 0;
+        for (String line : TEXT) {
+            need += line.isEmpty() ? 5 : 10 * font.split(Component.literal(line), width - 16).size();
+        }
+        int top = Math.max(46, Math.min(height / 2 - 80, height - 38 - need));
+        float k = need > height - 38 - top ? Math.max(0.55F, (height - 38 - top) / (float) need) : 1.0F;
+        g.pose().pushPose();
+        g.pose().translate(width / 2.0F, top, 0.0F);
+        g.pose().scale(k, k, 1.0F);                      // small windows: the whole warning still fits
+        int y = 0;
         for (String line : TEXT) {
             // "!" = the important line (red), "?" = the warning (orange)
             int color = line.startsWith("!") ? 0xFFFF4A4A : line.startsWith("?") ? 0xFFFFB060 : 0xFFE0D0E8;
@@ -68,11 +78,12 @@ public class ConsentScreen extends Screen {
                 y += 5;
                 continue;
             }
-            for (FormattedCharSequence part : font.split(Component.literal(text), width - 16)) {
-                g.drawCenteredString(font, part, width / 2, y, color);
+            for (FormattedCharSequence part : font.split(Component.literal(text), (int) ((width - 16) / k))) {
+                g.drawCenteredString(font, part, 0, y, color);
                 y += 10;
             }
         }
+        g.pose().popPose();
         super.render(g, mx, my, partialTick);
     }
 }

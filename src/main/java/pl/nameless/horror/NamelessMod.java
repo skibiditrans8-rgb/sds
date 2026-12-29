@@ -41,6 +41,7 @@ public class NamelessMod {
         Net.register();
         MinecraftForge.EVENT_BUS.addListener(NamelessCommands::register);
         MinecraftForge.EVENT_BUS.addListener(Story::command);
+        MinecraftForge.EVENT_BUS.addListener(Story::boat);
         MinecraftForge.EVENT_BUS.addListener(Timer::tick);
         LOG.info("Nameless: Java part loaded");
     }

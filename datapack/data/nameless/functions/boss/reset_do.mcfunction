@@ -4,6 +4,7 @@ function nameless:boss/br_restore
 scoreboard players set #bSt bz.var 8
 scoreboard players set #bPh bz.var 1
 scoreboard players set #bHP bz.var 600
+scoreboard players set #fbHint bz.var 0
 scoreboard players set #bT bz.var 0
 scoreboard players set #bDp bz.var 0
 scoreboard players set #bRetry bz.var 1

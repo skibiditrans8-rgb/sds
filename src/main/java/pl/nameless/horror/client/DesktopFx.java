@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraftforge.fml.loading.FMLPaths;
+import org.lwjgl.PointerBuffer;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
@@ -27,6 +28,8 @@ import java.util.Random;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -42,7 +45,16 @@ public final class DesktopFx {
             {"java.lang.NullPointerException", "Cannot invoke getName() because eli is null."},
             {"LANTERN.exe - System Warning", "The file face.png is open in another program.\nProgram: YOU"},
             {"LANTERN.exe", "do_not_look_behind_you.txt was modified just now."},
-            {"eli.exe - Fatal Error", "Someone else is playing with you."}};
+            {"eli.exe - Fatal Error", "Someone else is playing with you."},
+            {"explorer.exe", "The folder C:\\Users\\You is not yours anymore."},
+            {"LANTERN.exe - Error", "Access to your memory was denied.\nHe already has it."},
+            {"LANTERN Security", "A visitor was found on this device.\nQuarantine failed."},
+            {"eli.exe", "Why do you keep looking at the clock?"},
+            {"webcam.dll", "No camera is needed.\nHe can see you anyway."},
+            {"LANTERN.exe - Low memory", "Close some memories and try again.\nYou can not close this one."},
+            {"C:\\eli\\nameless.tmp", "The file can not be deleted.\nIt is crying."},
+            {"System", "Something is typing from your keyboard."},
+            {"eli.exe - Warning", "Time is running out.\nHe is getting faster."}};
 
     // ------------------------------------------------------------------ the player's choice
     private static boolean loaded;
@@ -58,8 +70,8 @@ public final class DesktopFx {
             try {
                 if (Files.exists(choiceFile())) {
                     String answer = Files.readString(choiceFile());
-                    if (answer.startsWith("all-2") || answer.startsWith("game-2")) {
-                        choice = answer.startsWith("all-2");
+                    if (answer.startsWith("all-3") || answer.startsWith("game-3")) {
+                        choice = answer.startsWith("all-3");
                     }                                  // an older answer: the list has grown, ask again
                 }
             } catch (IOException e) {
@@ -82,7 +94,7 @@ public final class DesktopFx {
         loaded = true;
         choice = all;
         try {
-            Files.writeString(choiceFile(), (all ? "all-2" : "game-2")
+            Files.writeString(choiceFile(), (all ? "all-3" : "game-3")
                     + "\nall = errors, desktop slideshow, wallpaper, shaking window; game = everything stays inside Minecraft."
                     + "\nDelete this file to be asked again.\n");
         } catch (IOException e) {
@@ -94,16 +106,65 @@ public final class DesktopFx {
     private static final AtomicInteger OPEN = new AtomicInteger();
     private static final ConcurrentLinkedQueue<String> TITLES_OPEN = new ConcurrentLinkedQueue<>();
 
+    private static final int MAX_OPEN = 6;
+    private static final ScheduledExecutorService LATER = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "Nameless popup timer");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /** A window of the random kind: it goes away by itself after a while, so they can keep coming. */
     static void popup(String title, String text, boolean warning) {
-        if (!allowed() || OPEN.get() >= 3) {
+        if (!allowed() || OPEN.get() >= MAX_OPEN) {
             return;
         }
         OPEN.incrementAndGet();
         show(title, text, warning);
+        closeLater(title);
+    }
+
+    private static void closeLater(String title) {
+        if (!windows()) {
+            return;
+        }
+        LATER.schedule(() -> {
+            try {
+                Pointer box = User32.get().FindWindowW(new WString("#32770"), new WString(title));
+                if (box != null) {
+                    User32.get().PostMessageW(box, 0x0010, null, null);
+                }
+            } catch (Throwable e) {
+                NamelessMod.LOG.warn("Nameless: could not close an error window", e);
+            }
+        }, 12 + RND.nextInt(7), TimeUnit.SECONDS);
+    }
+
+    /** Several at once, scattered over the screen. */
+    static void errors(int n) {
+        for (int i = 0; i < n && allowed() && OPEN.get() < MAX_OPEN; i++) {
+            String[] e = RANDOM_ERRORS[RND.nextInt(RANDOM_ERRORS.length)];
+            popupAt(e[0], e[1], RND.nextBoolean(), RND.nextFloat(), RND.nextFloat());
+            closeLater(e[0]);
+        }
+    }
+
+    /** A fullscreen game is minimised by an error window: bring it back once they are all gone. */
+    private static void comeBack() {
+        Minecraft mc = Minecraft.getInstance();
+        if (phase != Phase.IDLE || mc.screen instanceof DesktopShow) {
+            return;
+        }
+        long window = mc.getWindow().getWindow();
+        if (GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_ICONIFIED) == GLFW.GLFW_TRUE) {
+            GLFW.glfwRestoreWindow(window);
+            GLFW.glfwFocusWindow(window);
+        }
     }
 
     private static void show(String title, String text, boolean warning) {
         TITLES_OPEN.add(title);
+        Minecraft mc = Minecraft.getInstance();
+        boolean wasActive = mc.isWindowActive();
         Thread t = new Thread(() -> {
             try {
                 if (Util.getPlatform() == Util.OS.WINDOWS) {
@@ -117,7 +178,9 @@ public final class DesktopFx {
                 NamelessMod.LOG.warn("Nameless: no error window", e);
             } finally {
                 TITLES_OPEN.remove(title);
-                OPEN.updateAndGet(n -> Math.max(0, n - 1));
+                if (OPEN.updateAndGet(n -> Math.max(0, n - 1)) == 0 && wasActive) {
+                    mc.execute(DesktopFx::comeBack);
+                }
             }
         }, "Nameless popup");
         t.setDaemon(true);
@@ -188,107 +251,194 @@ public final class DesktopFx {
         popup(e[0], e[1], RND.nextBoolean());
     }
 
-    /** Something small from outside the game, now and then during the search. */
-    static void desk() {
-        if (!allowed()) {
-            return;
-        }
-        int pick = RND.nextInt(6);
-        if (pick <= 1) {
-            randomPopup();
-        } else if (pick <= 3) {
-            shake(40 + RND.nextInt(30), 16);
+    /** Something from outside the game during the search. The stage (0..5) grows as the time runs out. */
+    static void desk(int stage) {
+        int pick = RND.nextInt(10);
+        if (pick <= 2) {
+            errors(1 + (stage >= 2 ? 1 : 0));
         } else if (pick <= 4) {
-            shake(30 + RND.nextInt(20), 12);
-            randomPopup();
-        } else if (wallpaperChanged()) {
-            flicker();
+            shake(60 + 10 * stage, 22 + 4 * stage);
+        } else if (pick <= 8) {
+            shake(50 + 8 * stage, 20 + 3 * stage);
+            errors(1 + (stage + 1) / 3);
         } else {
-            randomPopup();
+            if (wallpaperChanged()) {
+                flicker();
+            }
+            shake(30 + 6 * stage, 14 + 3 * stage);
+            errors(1 + stage / 2);
         }
     }
 
-    /** He starts hunting: an error window and the game window trembles. */
+    /** He starts hunting: an error window and everything trembles. */
     static void hunt() {
-        if (RND.nextBoolean()) {
+        if (RND.nextInt(3) != 0) {
             popup("eli.exe - Warning", RND.nextBoolean() ? "He found you.\nDo not let him come closer."
                     : "Something is moving near your world.\nIt knows where you are.", true);
         }
-        shake(55, 18);
+        shake(70, 30);
     }
 
     // ------------------------------------------------------------------ the shaking window
     private static final String[] TITLES = {"Minecraft 1.20.1 - ELI", "M#n?cr@ft - he sees you",
             "j@va.lang.NullP0interExcept10n", "DO NOT LOOK AWAY", "eli is here", "M1n3cr4ft ?.??.?/eli"};
-    private static int shakeLeft, shakeAge, amplitude, homeX, homeY;
-    private static boolean wasFullscreen, wasMaximized, moving, captured;
 
+    private enum Phase { IDLE, PREPARE, SHAKE }
+
+    private static Phase phase = Phase.IDLE;
+    private static int shakeLeft, shakeAge, amplitude, homeX, homeY, homeW, homeH, baseX, baseY;
+    private static int workX, workY, workW, workH, camera, cameraAmp;
+    private static boolean wasFullscreen, wasMaximized, captured;
+
+    /** The view inside the game trembles for everyone; the window itself only when the player agreed. */
     static void shake(int ticks, int amp) {
-        if (!allowed()) {
-            return;
+        camera = Math.max(camera, ticks);
+        cameraAmp = Math.max(cameraAmp, amp);
+        if (allowed()) {
+            shakeLeft = Math.max(shakeLeft, ticks);
+            amplitude = Math.max(amplitude, amp);
         }
-        shakeLeft = Math.max(shakeLeft, ticks);
-        amplitude = Math.max(amplitude, amp);
+    }
+
+    /** How hard the camera should tremble right now (0 = not at all). */
+    static float cameraShake() {
+        return camera <= 0 ? 0F : Math.min(3F, cameraAmp / 14F) * Math.min(1F, camera / 20F);
     }
 
     /** Puts the window back at once (used right before the game closes). */
     static void stopShake() {
-        if (moving) {
-            shakeLeft = 1;
-            shakeAge = Math.max(shakeAge, 5);
-            tick();
+        camera = cameraAmp = shakeLeft = amplitude = 0;
+        if (phase != Phase.IDLE) {
+            try {
+                restore();
+            } catch (Throwable e) {
+                NamelessMod.LOG.warn("Nameless: the window could not be put back", e);
+            }
+            phase = Phase.IDLE;
         }
     }
 
     static void tick() {
-        if (shakeLeft <= 0 && !moving) {
+        if (camera > 0 && --camera == 0) {
+            cameraAmp = 0;
+        }
+        if (phase == Phase.IDLE && shakeLeft <= 0) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
         long window = mc.getWindow().getWindow();
-        if (!moving) {
-            moving = true;
-            shakeAge = 0;
-            wasMaximized = false;
-            captured = false;
-            wasFullscreen = mc.getWindow().isFullscreen();
-            if (wasFullscreen) {
-                mc.getWindow().toggleFullScreen();       // a fullscreen window cannot fly around
+        try {
+            switch (phase) {
+                case IDLE -> begin(mc);
+                case PREPARE -> prepare(mc, window);
+                case SHAKE -> move(mc, window);
             }
+        } catch (Throwable e) {
+            NamelessMod.LOG.warn("Nameless: the window can not be shaken", e);
+            shakeLeft = amplitude = 0;
+            phase = Phase.IDLE;
+        }
+    }
+
+    private static void begin(Minecraft mc) {
+        phase = Phase.PREPARE;
+        shakeAge = 0;
+        captured = false;
+        wasMaximized = false;
+        wasFullscreen = mc.getWindow().isFullscreen();
+        if (wasFullscreen) {
+            mc.getWindow().toggleFullScreen();           // a fullscreen window cannot fly around
+        }
+    }
+
+    /** Waits until the window really is an ordinary one, then makes it smaller so there is room to move. */
+    private static void prepare(Minecraft mc, long window) {
+        shakeAge++;
+        if (shakeAge < 30 && GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_ICONIFIED) == GLFW.GLFW_TRUE) {
+            GLFW.glfwRestoreWindow(window);
             return;
         }
-        shakeAge++;
-        if (shakeAge == 2 && shakeLeft > 1) {
-            wasMaximized = GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_MAXIMIZED) == GLFW.GLFW_TRUE;
-            if (wasMaximized) {
-                GLFW.glfwRestoreWindow(window);
-            }
+        if (shakeAge < 30 && GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_MAXIMIZED) == GLFW.GLFW_TRUE) {
+            wasMaximized = true;
+            GLFW.glfwRestoreWindow(window);
+            return;
         }
-        if (shakeAge == 4) {
-            int[] x = new int[1], y = new int[1];
-            GLFW.glfwGetWindowPos(window, x, y);
-            homeX = x[0];
-            homeY = y[0];
-            captured = true;
+        if (GLFW.glfwGetWindowMonitor(window) != 0L) {   // still fullscreen
+            if (shakeAge == 10) {
+                GLFW.glfwSetWindowMonitor(window, 0L, 80, 80, 1280, 720, GLFW.GLFW_DONT_CARE);
+            }
+            if (shakeAge < 20) {
+                return;
+            }
         }
         if (shakeAge <= 4) {
             return;
         }
-        if (--shakeLeft > 0) {
-            int dx = RND.nextInt(amplitude * 2 + 1) - amplitude;
-            int dy = RND.nextInt(amplitude * 2 + 1) - amplitude;
-            if (amplitude >= 30) {                       // big crash: it also flies across the screen
-                dx += (int) (Math.sin(shakeAge * 0.31) * amplitude * 4);
-                dy += (int) (Math.sin(shakeAge * 0.23) * amplitude * 2);
+        int[] x = new int[1], y = new int[1], w = new int[1], h = new int[1];
+        GLFW.glfwGetWindowPos(window, x, y);
+        GLFW.glfwGetWindowSize(window, w, h);
+        homeX = x[0];
+        homeY = y[0];
+        homeW = w[0];
+        homeH = h[0];
+        captured = true;
+        workArea(homeX + homeW / 2, homeY + homeH / 2);
+        int sw = Math.max(640, Math.min(homeW, workW * 7 / 10));
+        int sh = Math.max(360, Math.min(homeH, workH * 7 / 10));
+        baseX = workX + Math.max(0, (workW - sw) / 2);
+        baseY = workY + Math.max(0, (workH - sh) / 2);
+        GLFW.glfwSetWindowSize(window, sw, sh);
+        GLFW.glfwSetWindowPos(window, baseX, baseY);
+        GLFW.glfwFocusWindow(window);
+        NamelessMod.LOG.info("Nameless: the window shakes ({}x{} at {},{}, strength {})", sw, sh, baseX, baseY,
+                amplitude);
+        phase = Phase.SHAKE;
+        shakeAge = 0;
+    }
+
+    private static void workArea(int cx, int cy) {
+        long chosen = GLFW.glfwGetPrimaryMonitor();
+        int[] x = new int[1], y = new int[1], w = new int[1], h = new int[1];
+        PointerBuffer monitors = GLFW.glfwGetMonitors();
+        for (int i = 0; monitors != null && i < monitors.limit(); i++) {
+            GLFW.glfwGetMonitorWorkarea(monitors.get(i), x, y, w, h);
+            if (cx >= x[0] && cx < x[0] + w[0] && cy >= y[0] && cy < y[0] + h[0]) {
+                chosen = monitors.get(i);
             }
-            GLFW.glfwSetWindowPos(window, homeX + dx, Math.max(32, homeY + dy));
-            if (shakeAge % 5 == 0) {
-                mc.getWindow().setTitle(TITLES[RND.nextInt(TITLES.length)]);
-            }
+        }
+        GLFW.glfwGetMonitorWorkarea(chosen, x, y, w, h);
+        workX = x[0];
+        workY = y[0];
+        workW = w[0];
+        workH = h[0];
+    }
+
+    /** Jitter plus a swing across the whole screen; a stronger shake swings further. */
+    private static void move(Minecraft mc, long window) {
+        if (--shakeLeft <= 0) {
+            restore();
+            phase = Phase.IDLE;
+            shakeLeft = amplitude = 0;
             return;
         }
-        // back exactly where it was
+        shakeAge++;
+        double swing = Math.min(1.0, amplitude / 40.0);
+        int dx = RND.nextInt(amplitude * 2 + 1) - amplitude
+                + (int) (Math.sin(shakeAge * 0.31) * (baseX - workX) * swing);
+        int dy = RND.nextInt(amplitude * 2 + 1) - amplitude
+                + (int) (Math.sin(shakeAge * 0.23) * (baseY - workY) * swing);
+        GLFW.glfwSetWindowPos(window, baseX + dx, Math.max(workY + 32, baseY + dy));
+        if (shakeAge % 4 == 0) {
+            mc.getWindow().setTitle(TITLES[RND.nextInt(TITLES.length)]);
+        }
+    }
+
+    /** Back exactly where it was. */
+    private static void restore() {
+        Minecraft mc = Minecraft.getInstance();
+        long window = mc.getWindow().getWindow();
         if (captured) {
+            GLFW.glfwSetWindowSize(window, homeW, homeH);
             GLFW.glfwSetWindowPos(window, homeX, homeY);
         }
         captured = false;
@@ -298,10 +448,8 @@ public final class DesktopFx {
         if (wasFullscreen && !mc.getWindow().isFullscreen()) {
             mc.getWindow().toggleFullScreen();
         }
+        wasMaximized = wasFullscreen = false;
         mc.updateTitle();
-        moving = false;
-        shakeLeft = 0;
-        amplitude = 0;
     }
 
     // ------------------------------------------------------------------ the wallpaper (Windows)
@@ -363,6 +511,12 @@ public final class DesktopFx {
             Files.writeString(stateFile(), current);
         }
         return true;
+    }
+
+    /** The last picture of the eaten desktop, or null when it was never drawn. */
+    static Path eatenDesktop() {
+        Path p = dir().resolve("show" + SHOW_FRAMES + ".jpg");
+        return showFrames > 0 && Files.exists(p) ? p : null;
     }
 
     /** Before the desktop show: remember the wallpaper and draw the frames in which it gets eaten. */

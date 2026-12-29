@@ -5,6 +5,7 @@ execute if score #bPh bz.var matches 1 run scoreboard players set #bGoal bz.var 
 execute if score #bPh bz.var matches 2 run scoreboard players set #bGoal bz.var 200
 execute if score #bPh bz.var matches 3 run scoreboard players set #bGoal bz.var 0
 kill @e[type=item_display,tag=bz.fb]
+kill @e[type=minecraft:interaction,tag=bz.fbx]
 kill @e[type=marker,tag=bz.lmark]
 execute as @e[type=armor_stand,tag=bz.rb,tag=bz.boss] at @s run tp @s ~ 64 ~
 execute as @a at @s run playsound nameless:boss.stun hostile @s ~ ~ ~ 1.2 1.0

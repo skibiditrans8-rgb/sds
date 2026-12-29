@@ -1,5 +1,6 @@
 function nameless:boss/consts
 scoreboard players set #bHP bz.var 600
+scoreboard players set #fbHint bz.var 0
 scoreboard players set #bPh bz.var 1
 scoreboard players set #bSt bz.var 0
 scoreboard players set #bT bz.var 0

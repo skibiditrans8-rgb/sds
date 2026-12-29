@@ -2,10 +2,13 @@ scoreboard players set #evW bz.var 0
 scoreboard players set #c4 bz.var 4
 scoreboard players set #c10 bz.var 10
 scoreboard players set #c20 bz.var 20
+function nameless:ch12/pace
 scoreboard players set #mod bz.var 2400
 function nameless:util/rng
 scoreboard players operation #evNext bz.var = #rng bz.var
-scoreboard players add #evNext bz.var 5400
+scoreboard players add #evNext bz.var 4200
+scoreboard players operation #evNext bz.var *= #hpace bz.var
+scoreboard players operation #evNext bz.var /= #c100 bz.var
 execute if score #huntT bz.var matches 1200.. run scoreboard players remove #huntT bz.var 1200
 scoreboard players set #mod bz.var 3
 function nameless:util/rng

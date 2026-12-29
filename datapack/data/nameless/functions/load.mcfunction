@@ -27,3 +27,5 @@ scoreboard objectives add bz.m1h dummy
 scoreboard objectives add bz.sprint minecraft.custom:minecraft.sprint_one_cm
 scoreboard objectives add bz.jump minecraft.custom:minecraft.jump
 scoreboard objectives add bz.life dummy
+scoreboard objectives add bz.smcd dummy
+scoreboard objectives add bz.fbid dummy

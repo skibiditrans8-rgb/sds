@@ -15,3 +15,17 @@ fill 84 -33 84 96 -33 96 minecraft:water
 execute as @e[type=marker,tag=bz.t] at @s run function nameless:ch12/make2
 scoreboard players get #built2 bz.var
 execute as @e[type=marker,tag=bz.site2] run data get entity @s Pos
+scoreboard players set #tleft bz.var 5000
+function nameless:ch12/pace
+scoreboard players get #pace bz.var
+fill 44 -32 41 44 -31 41 minecraft:oak_planks
+summon minecraft:armor_stand 44.5 -32 40.5 {Tags:["bz.ent","bz.smt"],Rotation:[0f,0f],NoGravity:1b,NoBasePlate:1b}
+execute as @e[tag=bz.smt] at @s run function nameless:fx/cap/smash_now
+execute if block 44 -32 41 minecraft:air if block 44 -31 41 minecraft:air run say SMASH_OK
+scoreboard players set #bPh bz.var 1
+execute positioned 40 -28 40 run function nameless:boss/fb_make
+execute as @e[type=minecraft:item_display,tag=bz.fb] at @s run function nameless:boss/fb_step
+execute store result score #cnt bz.var if entity @e[tag=bz.fbx]
+scoreboard players get #cnt bz.var
+execute as @e[tag=bz.smt] at @s run nameless step 0.32 0.42
+kill @e[tag=bz.ent]

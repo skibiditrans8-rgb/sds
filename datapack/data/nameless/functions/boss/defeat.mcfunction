@@ -4,6 +4,7 @@ scoreboard players set #bHP bz.var 0
 function nameless:boss/bar
 kill @e[type=interaction,tag=bz.bhit]
 kill @e[type=item_display,tag=bz.fb]
+kill @e[type=minecraft:interaction,tag=bz.fbx]
 kill @e[type=marker,tag=bz.lmark]
 kill @e[type=marker,tag=bz.smk]
 bossbar set nameless:boss visible false

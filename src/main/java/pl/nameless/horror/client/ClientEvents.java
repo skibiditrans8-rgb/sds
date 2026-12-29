@@ -1,5 +1,6 @@
 package pl.nameless.horror.client;
 
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.ShareToLanScreen;
@@ -9,6 +10,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -22,6 +24,18 @@ public final class ClientEvents {
     public static void tick(TickEvent.ClientTickEvent e) {
         if (e.phase == TickEvent.Phase.END) {
             ClientFx.tick();
+        }
+    }
+
+    /** The view trembles together with the window (and for those who keep the horror inside the game). */
+    @SubscribeEvent
+    public static void camera(ViewportEvent.ComputeCameraAngles e) {
+        float k = DesktopFx.cameraShake();
+        if (k > 0F) {
+            double t = Util.getMillis() / 1000.0;
+            e.setYaw(e.getYaw() + (float) Math.sin(t * 37.0) * k * 0.6F);
+            e.setPitch(e.getPitch() + (float) Math.sin(t * 29.0 + 1.0) * k * 0.5F);
+            e.setRoll(e.getRoll() + (float) Math.sin(t * 23.0 + 2.0) * k * 1.4F);
         }
     }
 

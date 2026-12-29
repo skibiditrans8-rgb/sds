@@ -1,8 +1,11 @@
 scoreboard players set #scT bz.var 0
-scoreboard players set #mod bz.var 600
+function nameless:ch12/pace
+scoreboard players set #mod bz.var 500
 function nameless:util/rng
 scoreboard players operation #scNext bz.var = #rng bz.var
-scoreboard players add #scNext bz.var 400
+scoreboard players add #scNext bz.var 350
+scoreboard players operation #scNext bz.var *= #pace bz.var
+scoreboard players operation #scNext bz.var /= #c100 bz.var
 scoreboard players set #mod bz.var 10
 function nameless:util/rng
 scoreboard players operation #sc bz.var = #rng bz.var

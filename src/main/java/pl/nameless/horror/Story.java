@@ -1,14 +1,19 @@
 package pl.nameless.horror;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraftforge.event.CommandEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.nio.file.Files;
@@ -53,6 +58,19 @@ public final class Story {
         }
         e.setCanceled(true);
         Net.send(p, new Net.Fx("lockdown", 0));
+    }
+
+    /** No boats in the story places: one would carry the player past everything that has to be walked. */
+    static void boat(PlayerInteractEvent.RightClickItem e) {
+        if (e.getItemStack().getItem() instanceof BoatItem && !e.getEntity().isCreative()
+                && e.getLevel().dimension().location().getNamespace().equals(NamelessMod.ID)) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.FAIL);
+            if (e.getLevel().isClientSide) {
+                e.getEntity().displayClientMessage(Component.literal("You can not use a boat here.")
+                        .withStyle(ChatFormatting.GRAY), true);
+            }
+        }
     }
 
     static int disk(ItemStack s) {

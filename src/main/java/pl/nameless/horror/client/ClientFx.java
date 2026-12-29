@@ -62,9 +62,10 @@ public final class ClientFx {
                 DesktopFx.prepareShow();
             }
             case "desk" -> {
-                glitch = Math.max(glitch, 8);
+                int stage = ticks >= 0 && ticks <= 5 ? ticks : 0;   // how late it is in the search
+                glitch = Math.max(glitch, 8 + 3 * stage);
                 sound("glitch.burst", 1.2F);
-                DesktopFx.desk();
+                DesktopFx.desk(stage);
             }
             case "hunt" -> {
                 glitch = Math.max(glitch, 20);
@@ -316,13 +317,14 @@ public final class ClientFx {
         Minecraft mc = Minecraft.getInstance();
         String s = String.format("%02d:%02d", timer / 60, timer % 60);
         Random r = new Random(time / 3);
-        if (r.nextInt(14) == 0) {
+        if (r.nextInt(timer <= 300 ? 3 : timer <= 600 ? 6 : 14) == 0) {
             char[] c = s.toCharArray();
             String junk = "#?%8B\u2592\u2593";
             c[r.nextInt(c.length)] = junk.charAt(r.nextInt(junk.length()));
             s = new String(c);
         }
-        int shake = timer <= 60 ? r.nextInt(3) - 1 : (r.nextInt(30) == 0 ? r.nextInt(5) - 2 : 0);
+        int amp = timer <= 60 ? 3 : timer <= 300 ? 2 : timer <= 600 ? 1 : 0;       // the clock gets nervous
+        int shake = amp > 0 ? r.nextInt(amp * 2 + 1) - amp : (r.nextInt(30) == 0 ? r.nextInt(5) - 2 : 0);
         g.pose().pushPose();
         g.pose().translate(x + shake, y, 0.0F);
         g.pose().scale(scale, scale, 1.0F);
@@ -367,6 +369,11 @@ public final class ClientFx {
 
     /** The whole screen slowly turns into errors (p = 0..1). */
     static void errorFill(GuiGraphics g, int w, int h, float p) {
+        errorFill(g, w, h, p, time);
+    }
+
+    /** As above, but drawn as it looked at a given moment (the same moment again = a frozen picture). */
+    static void errorFill(GuiGraphics g, int w, int h, float p, long at) {
         Random r = new Random(1234);
         int cell = 16;
         for (int x = 0; x < w; x += cell) {
@@ -376,7 +383,7 @@ public final class ClientFx {
                 }
             }
         }
-        bars(g, w, h, time, 14);
+        bars(g, w, h, at, 14);
         int boxes = (int) (p * 9) + 1;
         Random q = new Random(99);
         Minecraft mc = Minecraft.getInstance();

@@ -1,9 +1,8 @@
 scoreboard players add @s bz.life 1
-execute positioned ~ ~-1.1 ~ if entity @a[distance=..1.1] at @s run function nameless:boss/fb_hit
-execute if entity @s[tag=!bz.fbdone] unless block ~ ~ ~ #nameless:passable run function nameless:boss/fb_pop
-execute if entity @s[tag=!bz.fbdone] if score @s bz.life matches 100.. run kill @s
-execute if entity @s[tag=!bz.fbdone,tag=bz.fb1] run tp @s ^ ^ ^0.5
-execute if entity @s[tag=!bz.fbdone,tag=bz.fb2] run tp @s ^ ^ ^0.62
-execute if entity @s[tag=!bz.fbdone,tag=bz.fb3] run tp @s ^ ^ ^0.75
-execute if entity @s[tag=!bz.fbdone] run particle minecraft:flame ~ ~ ~ 0.12 0.12 0.12 0.02 3 force
-execute if entity @s[tag=!bz.fbdone] run particle minecraft:smoke ~ ~ ~ 0.1 0.1 0.1 0.01 2 force
+scoreboard players operation #fbc bz.var = @s bz.fbid
+execute as @e[type=minecraft:interaction,tag=bz.fbx] if score @s bz.fbid = #fbc bz.var run tag @s add bz.fbme
+execute if entity @s[tag=!bz.fbback] if data entity @e[type=minecraft:interaction,tag=bz.fbme,limit=1] attack run function nameless:boss/fb_reflect
+execute if entity @s[tag=bz.fbback] run function nameless:boss/fb_return
+execute if entity @s[tag=!bz.fbback] run function nameless:boss/fb_fly
+execute if entity @s[tag=!bz.fbdone] at @s run tp @e[type=minecraft:interaction,tag=bz.fbme,limit=1] ~ ~-1.1 ~
+tag @e[type=minecraft:interaction,tag=bz.fbme] remove bz.fbme
