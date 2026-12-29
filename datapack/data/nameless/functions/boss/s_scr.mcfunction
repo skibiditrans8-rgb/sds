@@ -1,0 +1,40 @@
+scoreboard players set @s bz.mode 14
+scoreboard players set @s bz.hm 12
+scoreboard players add #bScrD bz.var 1
+execute if score #bScrD bz.var matches 1 run function nameless:boss/scr_wave1
+execute if score #bScrD bz.var matches 2 run function nameless:boss/scr_wave2
+execute if score #bScrD bz.var matches 3 run function nameless:boss/scr_wave3
+execute if score #bScrD bz.var matches 4 run function nameless:boss/scr_wave4
+execute if score #bScrD bz.var matches 5 run function nameless:boss/scr_wave5
+execute if score #bScrD bz.var matches 6 run function nameless:boss/scr_wave6
+execute if score #bScrD bz.var matches 7 run function nameless:boss/scr_wave7
+execute if score #bScrD bz.var matches 8 run function nameless:boss/scr_wave8
+execute if score #bScrD bz.var matches 9 run function nameless:boss/scr_wave9
+execute if score #bScrD bz.var matches 10 run function nameless:boss/scr_wave10
+execute if score #bScrD bz.var matches 11 run function nameless:boss/scr_wave11
+execute if score #bScrD bz.var matches 12 run function nameless:boss/scr_wave12
+execute if score #bScrD bz.var matches 13 run function nameless:boss/scr_wave13
+execute if score #bScrD bz.var matches 14 run function nameless:boss/scr_wave14
+execute if score #bScrD bz.var matches 15 run function nameless:boss/scr_wave15
+execute if score #bScrD bz.var matches 16 run function nameless:boss/scr_wave16
+execute if score #bScrD bz.var matches 17 run function nameless:boss/scr_wave17
+execute if score #bScrD bz.var matches 18 run function nameless:boss/scr_wave18
+execute if score #bScrD bz.var matches 1 run function nameless:boss/scr_hit1
+execute if score #bScrD bz.var matches 2 run function nameless:boss/scr_hit2
+execute if score #bScrD bz.var matches 3 run function nameless:boss/scr_hit3
+execute if score #bScrD bz.var matches 4 run function nameless:boss/scr_hit4
+execute if score #bScrD bz.var matches 5 run function nameless:boss/scr_hit5
+execute if score #bScrD bz.var matches 6 run function nameless:boss/scr_hit6
+execute if score #bScrD bz.var matches 7 run function nameless:boss/scr_hit7
+execute if score #bScrD bz.var matches 8 run function nameless:boss/scr_hit8
+execute if score #bScrD bz.var matches 9 run function nameless:boss/scr_hit9
+execute if score #bScrD bz.var matches 10 run function nameless:boss/scr_hit10
+execute if score #bScrD bz.var matches 11 run function nameless:boss/scr_hit11
+execute if score #bScrD bz.var matches 12 run function nameless:boss/scr_hit12
+execute if score #bScrD bz.var matches 13 run function nameless:boss/scr_hit13
+execute if score #bScrD bz.var matches 14 run function nameless:boss/scr_hit14
+execute if score #bScrD bz.var matches 15 run function nameless:boss/scr_hit15
+execute if score #bScrD bz.var matches 16 run function nameless:boss/scr_hit16
+execute if score #bScrD bz.var matches 17 run function nameless:boss/scr_hit17
+execute if score #bScrD bz.var matches 18 run function nameless:boss/scr_hit18
+execute if score #bT bz.var matches ..0 run function nameless:boss/scr_end

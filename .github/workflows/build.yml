@@ -28,14 +28,9 @@ jobs:
       - name: Add the datapack part
         run: |
           JAR=$(ls build/libs/*.jar | head -1)
-          if git fetch -q --depth 1 origin datapack 2>/dev/null; then
-            git show FETCH_HEAD:nameless-data.jar > data.jar
-            python3 ci/merge.py data.jar "$JAR" final.jar
-            echo "merge=ok" >> status.txt
-          else
-            cp "$JAR" final.jar
-            echo "merge=nodata" >> status.txt
-          fi
+          (cd datapack && zip -q -r -X ../data.jar .)
+          python3 ci/merge.py data.jar "$JAR" final.jar
+          echo "merge=ok" >> status.txt
       - name: Dedicated server test
         run: bash ci/servertest.sh final.jar
       - name: Publish results

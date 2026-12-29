@@ -1,0 +1,11 @@
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^3 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^5 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^7 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^9 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^11 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^13 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^15 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^17 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^19 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^21 0.9 0.05 0.9 0 2 force
+particle minecraft:dust 1.0 0.25 0.2 1.3 ^ ^0.2 ^23 0.9 0.05 0.9 0 2 force

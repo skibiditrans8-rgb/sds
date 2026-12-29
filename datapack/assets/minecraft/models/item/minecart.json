@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/minecart"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 77
+   },
+   "model": "nameless:item/bb_inhale"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 78
+   },
+   "model": "nameless:item/bb_blast"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 79
+   },
+   "model": "nameless:item/bb_kneelup"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 84
+   },
+   "model": "nameless:item/bh_inhale"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 85
+   },
+   "model": "nameless:item/bh_blast"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 86
+   },
+   "model": "nameless:item/bh_kneelup"
+  }
+ ]
+}

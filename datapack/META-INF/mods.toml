@@ -1,0 +1,29 @@
+modLoader="lowcodefml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="nameless"
+version="2.0.0"
+displayName="Nameless"
+logoFile="logo.png"
+credits="Story, sounds, models and textures are generated for this mod."
+description='''
+Nameless is a story-driven horror mod: five custom dimensions, a growing mystery,
+a boss fight and two endings. Needs no other mods. Headphones recommended.
+Contains sudden loud jumpscares and flashing images. Play at your own risk.
+'''
+
+[[dependencies.nameless]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.nameless]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

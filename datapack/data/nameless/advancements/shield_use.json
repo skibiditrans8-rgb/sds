@@ -1,0 +1,17 @@
+{
+ "criteria": {
+  "u": {
+   "trigger": "minecraft:using_item",
+   "conditions": {
+    "item": {
+     "items": [
+      "minecraft:shield"
+     ]
+    }
+   }
+  }
+ },
+ "rewards": {
+  "function": "nameless:util/shield_use"
+ }
+}

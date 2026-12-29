@@ -1,0 +1,2 @@
+summon minecraft:item_display ~ ~ ~ {Tags:["bz.ent","bz.jsd"],item:{id:"minecraft:command_block_minecart",Count:1b,tag:{CustomModelData:89}},item_display:"none",billboard:"fixed",brightness:{block:15,sky:15},interpolation_duration:0,start_interpolation:0,transformation:{translation:[0.000f,0.051f,3.000f],left_rotation:[-0.00000f,1.00000f,0.0f,0.0f],scale:[0.010f,0.010f,0.010f],right_rotation:[0.0f,0.0f,0.0f,1.0f]}}
+tp @e[type=item_display,tag=bz.jsd] ~ ~ ~ ~ ~

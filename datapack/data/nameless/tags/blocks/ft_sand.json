@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#nameless:st_sand",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_soulsand",
+   "required": false
+  }
+ ]
+}

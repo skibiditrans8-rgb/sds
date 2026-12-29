@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "minecraft:rooted_dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:hanging_roots",
+   "required": false
+  }
+ ]
+}

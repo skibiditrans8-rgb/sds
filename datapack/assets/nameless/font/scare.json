@@ -1,0 +1,166 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "nameless:font/lunge1.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/lunge2.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/lunge3.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/lunge4.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/hollow1.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/hollow2.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/static1.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/static2.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/static3.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/edmund.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/eyes.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/black.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/maw1.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/maw2.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/maw3.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/maw4.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/maw5.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "nameless:font/gore.png",
+   "ascent": 53,
+   "height": 112,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

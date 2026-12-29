@@ -1,0 +1,14 @@
+particle minecraft:cloud ~1.80 ~0.15 ~0.00 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~1.62 ~0.15 ~0.78 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~1.12 ~0.15 ~1.41 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~0.40 ~0.15 ~1.75 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-0.40 ~0.15 ~1.75 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-1.12 ~0.15 ~1.41 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-1.62 ~0.15 ~0.78 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-1.80 ~0.15 ~0.00 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-1.62 ~0.15 ~-0.78 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-1.12 ~0.15 ~-1.41 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~-0.40 ~0.15 ~-1.75 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~0.40 ~0.15 ~-1.75 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~1.12 ~0.15 ~-1.41 0 0.02 0 0.03 1 force
+particle minecraft:cloud ~1.62 ~0.15 ~-0.78 0 0.02 0 0.03 1 force

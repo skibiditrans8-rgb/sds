@@ -1,0 +1,30 @@
+execute if score @s bz.mode matches 0 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 1 run function nameless:rig/p_walk
+execute if score @s bz.mode matches 2 run function nameless:rig/p_run
+execute if score @s bz.mode matches 3 run scoreboard players set #want bz.var 148
+execute if score @s bz.mode matches 4 run scoreboard players set #want bz.var 149
+execute if score @s bz.mode matches 5 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 6 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 7 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 8 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 9 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 10 run scoreboard players set #want bz.var 151
+execute if score @s bz.mode matches 11 run scoreboard players set #want bz.var 151
+execute if score @s bz.mode matches 12 run scoreboard players set #want bz.var 150
+execute if score @s bz.mode matches 13 run scoreboard players set #want bz.var 148
+execute if score @s bz.mode matches 14 run scoreboard players set #want bz.var 149
+execute if score @s bz.mode matches 15 run scoreboard players set #want bz.var 151
+execute if score @s bz.mode matches 16 run scoreboard players set #want bz.var 139
+execute if score @s bz.mode matches 17 run scoreboard players set #want bz.var 152
+execute if score @s bz.mode matches 18 run scoreboard players set #want bz.var 153
+execute if score @s bz.mode matches 19 run scoreboard players set #want bz.var 153
+execute if score @s bz.mode matches 20 run scoreboard players set #want bz.var 152
+execute if score @s bz.mode matches 21 run scoreboard players set #want bz.var 156
+execute if score @s bz.mode matches 22 run scoreboard players set #want bz.var 154
+execute if score @s bz.mode matches 23 run scoreboard players set #want bz.var 155
+execute if score @s bz.mode matches 24 run scoreboard players set #want bz.var 157
+execute if score @s bz.mode matches 25 run scoreboard players set #want bz.var 158
+execute if score @s bz.mode matches 26 run scoreboard players set #want bz.var 159
+execute if score @s bz.mode matches 27 run scoreboard players set #want bz.var 160
+execute if score @s bz.mode matches 28 run scoreboard players set #want bz.var 161
+execute if score @s bz.mode matches 29 run scoreboard players set #want bz.var 162

@@ -1,0 +1,1 @@
+execute if score #found bz.var matches 0 if block ^ ^ ^-1 #nameless:passable if block ^ ^1 ^-1 #nameless:passable if block ^ ^2 ^-1 #nameless:passable unless block ^ ^-1 ^-1 #nameless:passable if block ^1 ^ ^ #nameless:passable if block ^1 ^1 ^ #nameless:passable if block ^1 ^ ^-1 #nameless:passable if block ^1 ^1 ^-1 #nameless:passable run function nameless:haunt/chk_l

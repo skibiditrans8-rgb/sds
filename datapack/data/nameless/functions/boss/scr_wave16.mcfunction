@@ -1,0 +1,19 @@
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^2.62 ^2.30 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^2.46 ^3.20 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^2.01 ^3.98 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^1.31 ^4.57 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^0.45 ^4.88 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-0.45 ^4.88 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-1.31 ^4.57 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-2.01 ^3.98 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-2.46 ^3.20 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-2.62 ^2.30 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-2.46 ^1.40 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-2.01 ^0.62 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-1.31 ^0.03 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^-0.45 ^-0.28 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^0.45 ^-0.28 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^1.31 ^0.03 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^2.01 ^0.62 ^18.10 0 0 0 0 1 force
+particle minecraft:dust 0.88 0.92 1.0 1.6 ^2.46 ^1.40 ^18.10 0 0 0 0 1 force
+particle minecraft:cloud ^ ^2.3 ^18.10 1.05 1.05 0.1 0.01 4 force

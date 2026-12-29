@@ -1,0 +1,10 @@
+execute if score #noise bz.var matches 1..10 run title @a actionbar {"text":"Noise ▮▯▯▯▯▯▯▯▯▯","color":"green"}
+execute if score #noise bz.var matches 11..20 run title @a actionbar {"text":"Noise ▮▮▯▯▯▯▯▯▯▯","color":"green"}
+execute if score #noise bz.var matches 21..30 run title @a actionbar {"text":"Noise ▮▮▮▯▯▯▯▯▯▯","color":"green"}
+execute if score #noise bz.var matches 31..40 run title @a actionbar {"text":"Noise ▮▮▮▮▯▯▯▯▯▯","color":"green"}
+execute if score #noise bz.var matches 41..50 run title @a actionbar {"text":"Noise ▮▮▮▮▮▯▯▯▯▯","color":"yellow"}
+execute if score #noise bz.var matches 51..60 run title @a actionbar {"text":"Noise ▮▮▮▮▮▮▯▯▯▯","color":"yellow"}
+execute if score #noise bz.var matches 61..70 run title @a actionbar {"text":"Noise ▮▮▮▮▮▮▮▯▯▯","color":"yellow"}
+execute if score #noise bz.var matches 71..80 run title @a actionbar {"text":"Noise ▮▮▮▮▮▮▮▮▯▯","color":"red"}
+execute if score #noise bz.var matches 81..90 run title @a actionbar {"text":"Noise ▮▮▮▮▮▮▮▮▮▯","color":"red"}
+execute if score #noise bz.var matches 91..999 run title @a actionbar {"text":"Noise ▮▮▮▮▮▮▮▮▮▮","color":"red"}

@@ -1,0 +1,60 @@
+{
+ "values": [
+  {
+   "id": "#minecraft:planks",
+   "required": false
+  },
+  {
+   "id": "#minecraft:logs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_slabs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_stairs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_fences",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_doors",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_trapdoors",
+   "required": false
+  },
+  {
+   "id": "minecraft:bookshelf",
+   "required": false
+  },
+  {
+   "id": "minecraft:chest",
+   "required": false
+  },
+  {
+   "id": "minecraft:barrel",
+   "required": false
+  },
+  {
+   "id": "minecraft:crafting_table",
+   "required": false
+  },
+  {
+   "id": "minecraft:composter",
+   "required": false
+  },
+  {
+   "id": "minecraft:lectern",
+   "required": false
+  },
+  {
+   "id": "minecraft:note_block",
+   "required": false
+  }
+ ]
+}

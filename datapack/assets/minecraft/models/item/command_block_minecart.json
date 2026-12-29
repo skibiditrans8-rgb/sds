@@ -1,0 +1,80 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/command_block_minecart"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 18
+   },
+   "model": "nameless:item/eb_idle"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 19
+   },
+   "model": "nameless:item/eb_walk0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 20
+   },
+   "model": "nameless:item/eb_walk2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 21
+   },
+   "model": "nameless:item/eh_normal"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 22
+   },
+   "model": "nameless:item/jb_idle"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 23
+   },
+   "model": "nameless:item/jb_walk0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 24
+   },
+   "model": "nameless:item/jb_walk2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 25
+   },
+   "model": "nameless:item/jh_normal"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 87
+   },
+   "model": "nameless:item/js_bust"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 88
+   },
+   "model": "nameless:item/js_grin"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 89
+   },
+   "model": "nameless:item/js_eyes"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 90
+   },
+   "model": "nameless:item/js_edmund"
+  }
+ ]
+}

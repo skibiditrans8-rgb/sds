@@ -1,0 +1,7 @@
+scoreboard players operation #dx bz.var = #px bz.var
+scoreboard players operation #dx bz.var -= #d3x bz.var
+scoreboard players operation #dz bz.var = #pz bz.var
+scoreboard players operation #dz bz.var -= #d3z bz.var
+execute if score #built3 bz.var matches 0 if score #dx bz.var matches -48..48 if score #dz bz.var matches -48..48 run function nameless:ch12/make3
+execute if score #dx bz.var matches -64..64 if score #dz bz.var matches -64..64 at @e[type=marker,tag=bz.site3,limit=1] run particle minecraft:witch ~ ~6 ~ 0.3 2.0 0.3 0.02 40 force
+execute if score #dx bz.var matches -24..24 if score #dz bz.var matches -24..24 at @e[type=marker,tag=bz.site3,limit=1] run playsound minecraft:block.beacon.ambient block @a ~ ~1 ~ 1.5 0.6

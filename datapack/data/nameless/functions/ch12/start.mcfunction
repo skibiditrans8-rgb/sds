@@ -1,0 +1,26 @@
+scoreboard players set #chapter bz.state 12
+scoreboard players set #step bz.state 0
+scoreboard players set #t bz.state 0
+function nameless:core/clear_fx
+scoreboard players set #amb bz.var 0
+scoreboard players set #tshow bz.var 0
+scoreboard players set #rj12 bz.var 0
+scoreboard players set #a12 bz.var 0
+scoreboard players set #pending bz.var 0
+scoreboard players set #ev bz.var 0
+scoreboard players set #evW bz.var 0
+scoreboard players set #evNext bz.var 3600
+scoreboard players set #evLast bz.var 0
+scoreboard players set #got1 bz.var 0
+scoreboard players set #built1 bz.var 0
+scoreboard players set #got2 bz.var 0
+scoreboard players set #built2 bz.var 0
+scoreboard players set #got3 bz.var 0
+scoreboard players set #built3 bz.var 0
+scoreboard players set #huntT bz.var 0
+scoreboard players set #huntNext bz.var 4200
+scoreboard players set #scT bz.var 0
+scoreboard players set #scNext bz.var 500
+scoreboard players set #deskT bz.var 0
+scoreboard players set #deskNext bz.var 1800
+scoreboard players set #s12 bz.var 0

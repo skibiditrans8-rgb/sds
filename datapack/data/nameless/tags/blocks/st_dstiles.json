@@ -1,0 +1,24 @@
+{
+ "values": [
+  {
+   "id": "minecraft:deepslate_tiles",
+   "required": false
+  },
+  {
+   "id": "minecraft:cracked_deepslate_tiles",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_tile_slab",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_tile_stairs",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate_tile_wall",
+   "required": false
+  }
+ ]
+}

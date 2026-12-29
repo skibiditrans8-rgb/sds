@@ -1,0 +1,160 @@
+{
+ "values": [
+  {
+   "id": "#minecraft:leaves",
+   "required": false
+  },
+  {
+   "id": "#minecraft:logs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:planks",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_slabs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_stairs",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_fences",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_trapdoors",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wooden_doors",
+   "required": false
+  },
+  {
+   "id": "#minecraft:wool",
+   "required": false
+  },
+  {
+   "id": "minecraft:vine",
+   "required": false
+  },
+  {
+   "id": "minecraft:bamboo",
+   "required": false
+  },
+  {
+   "id": "minecraft:scaffolding",
+   "required": false
+  },
+  {
+   "id": "minecraft:ladder",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobweb",
+   "required": false
+  },
+  {
+   "id": "minecraft:dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:coarse_dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:grass_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobblestone",
+   "required": false
+  },
+  {
+   "id": "minecraft:cobbled_deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:mossy_cobblestone",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone",
+   "required": false
+  },
+  {
+   "id": "minecraft:deepslate",
+   "required": false
+  },
+  {
+   "id": "minecraft:netherrack",
+   "required": false
+  },
+  {
+   "id": "minecraft:gravel",
+   "required": false
+  },
+  {
+   "id": "minecraft:sand",
+   "required": false
+  },
+  {
+   "id": "minecraft:glass",
+   "required": false
+  },
+  {
+   "id": "minecraft:hay_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:mushroom_stem",
+   "required": false
+  },
+  {
+   "id": "minecraft:brown_mushroom_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:red_mushroom_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:azalea",
+   "required": false
+  },
+  {
+   "id": "minecraft:flowering_azalea",
+   "required": false
+  },
+  {
+   "id": "minecraft:mangrove_roots",
+   "required": false
+  },
+  {
+   "id": "minecraft:muddy_mangrove_roots",
+   "required": false
+  },
+  {
+   "id": "minecraft:stone_bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:bricks",
+   "required": false
+  },
+  {
+   "id": "minecraft:terracotta",
+   "required": false
+  },
+  {
+   "id": "minecraft:snow_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:moss_block",
+   "required": false
+  }
+ ]
+}

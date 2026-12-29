@@ -1,0 +1,56 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/tnt_minecart"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 65
+   },
+   "model": "nameless:item/bb_run0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 66
+   },
+   "model": "nameless:item/bb_run1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 67
+   },
+   "model": "nameless:item/bb_run2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 68
+   },
+   "model": "nameless:item/bb_run3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 69
+   },
+   "model": "nameless:item/bb_run4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 70
+   },
+   "model": "nameless:item/bb_run5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 71
+   },
+   "model": "nameless:item/bb_run6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 72
+   },
+   "model": "nameless:item/bb_run7"
+  }
+ ]
+}

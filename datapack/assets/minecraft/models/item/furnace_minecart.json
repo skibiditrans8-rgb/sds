@@ -1,0 +1,56 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/furnace_minecart"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 31
+   },
+   "model": "nameless:item/nb_run0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 32
+   },
+   "model": "nameless:item/nb_run1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 33
+   },
+   "model": "nameless:item/nb_run2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 34
+   },
+   "model": "nameless:item/nb_run3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 35
+   },
+   "model": "nameless:item/nb_run4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 36
+   },
+   "model": "nameless:item/nb_run5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 37
+   },
+   "model": "nameless:item/nb_run6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 38
+   },
+   "model": "nameless:item/nb_run7"
+  }
+ ]
+}

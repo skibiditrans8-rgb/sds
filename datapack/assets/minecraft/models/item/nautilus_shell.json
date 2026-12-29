@@ -1,0 +1,26 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/nautilus_shell"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 198
+   },
+   "model": "nameless:item/disk_1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 199
+   },
+   "model": "nameless:item/disk_2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 200
+   },
+   "model": "nameless:item/disk_3"
+  }
+ ]
+}

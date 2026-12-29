@@ -1,0 +1,77 @@
+{
+ "textures": {
+  "0": "nameless:item/atlas",
+  "particle": "nameless:item/atlas",
+  "1": "nameless:item/portrait_b_lost"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1,
+    7.4
+   ],
+   "to": [
+    15,
+    15,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#1"
+    },
+    "south": {
+     "uv": [
+      4,
+      12,
+      7.5,
+      15.5
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4,
+      12,
+      4.5,
+      15.5
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      4,
+      12,
+      4.5,
+      15.5
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4,
+      12,
+      7.5,
+      12.5
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      4,
+      12,
+      7.5,
+      12.5
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

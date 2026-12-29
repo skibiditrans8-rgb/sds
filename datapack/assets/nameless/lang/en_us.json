@@ -1,0 +1,9 @@
+{
+ "death.attack.nameless": "%1$s was taken by the Nameless",
+ "death.attack.scare": "%1$s was scared half to death",
+ "death.attack.axe": "%1$s was struck down",
+ "death.attack.knife": "%1$s was cut down by someone who was missing",
+ "death.attack.grin": "%1$s was deleted by the Hollow Grin",
+ "block.nameless.computer": "Computer",
+ "itemGroup.nameless": "Nameless"
+}

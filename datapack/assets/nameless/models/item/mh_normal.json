@@ -1,0 +1,91 @@
+{
+ "textures": {
+  "m": "nameless:item/missing",
+  "f": "nameless:item/missing_face",
+  "particle": "nameless:item/missing"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    8,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      8
+     ],
+     "texture": "#m"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#m"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#m"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#m"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "texture": "#m"
+    }
+   }
+  }
+ ],
+ "display": {
+  "head": {
+   "translation": [
+    0,
+    -4.83,
+    0
+   ],
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  }
+ }
+}

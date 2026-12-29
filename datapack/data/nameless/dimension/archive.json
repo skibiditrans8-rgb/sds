@@ -1,0 +1,18 @@
+{
+ "type": "nameless:archive",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "nameless:archive",
+   "layers": [
+    {
+     "height": 1,
+     "block": "minecraft:air"
+    }
+   ],
+   "structure_overrides": [],
+   "features": false,
+   "lakes": false
+  }
+ }
+}

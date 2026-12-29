@@ -1,0 +1,1 @@
+execute if score #p1 bz.var matches 4 if score #p2 bz.var matches 5 if score #p3 bz.var matches 6 if score #p4 bz.var matches 3 if score #p5 bz.var matches 1 if score #p6 bz.var matches 2 run function nameless:ch10/solved

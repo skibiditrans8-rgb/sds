@@ -1,0 +1,1 @@
+function nameless:end/wipe

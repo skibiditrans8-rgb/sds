@@ -1,0 +1,18 @@
+{
+ "type": "nameless:mistwood",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "nameless:mistwood",
+   "layers": [
+    {
+     "height": 1,
+     "block": "minecraft:air"
+    }
+   ],
+   "structure_overrides": [],
+   "features": false,
+   "lakes": false
+  }
+ }
+}

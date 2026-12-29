@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "minecraft:grass_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:mycelium",
+   "required": false
+  },
+  {
+   "id": "minecraft:dirt_path",
+   "required": false
+  },
+  {
+   "id": "#minecraft:leaves",
+   "required": false
+  }
+ ]
+}

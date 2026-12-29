@@ -1,0 +1,24 @@
+{
+ "values": [
+  {
+   "id": "minecraft:dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:coarse_dirt",
+   "required": false
+  },
+  {
+   "id": "minecraft:podzol",
+   "required": false
+  },
+  {
+   "id": "minecraft:farmland",
+   "required": false
+  },
+  {
+   "id": "minecraft:clay",
+   "required": false
+  }
+ ]
+}

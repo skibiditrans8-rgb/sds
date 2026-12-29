@@ -1,0 +1,515 @@
+{
+ "amb.archive": {
+  "sounds": [
+   {
+    "name": "nameless:amb/archive",
+    "stream": true
+   }
+  ]
+ },
+ "amb.forest": {
+  "sounds": [
+   {
+    "name": "nameless:amb/forest",
+    "stream": true
+   }
+  ]
+ },
+ "amb.house": {
+  "sounds": [
+   {
+    "name": "nameless:amb/house",
+    "stream": true
+   }
+  ]
+ },
+ "amb.mine": {
+  "sounds": [
+   {
+    "name": "nameless:amb/mine",
+    "stream": true
+   }
+  ]
+ },
+ "amb.tension": {
+  "sounds": [
+   {
+    "name": "nameless:amb/tension",
+    "stream": true
+   }
+  ]
+ },
+ "amb.threshold": {
+  "sounds": [
+   {
+    "name": "nameless:amb/threshold",
+    "stream": true
+   }
+  ]
+ },
+ "bell.blue": {
+  "sounds": [
+   "nameless:bell/blue"
+  ]
+ },
+ "bell.green": {
+  "sounds": [
+   "nameless:bell/green"
+  ]
+ },
+ "bell.red": {
+  "sounds": [
+   "nameless:bell/red"
+  ]
+ },
+ "bell.yellow": {
+  "sounds": [
+   "nameless:bell/yellow"
+  ]
+ },
+ "blackout": {
+  "sounds": [
+   "nameless:blackout"
+  ]
+ },
+ "boss.hit": {
+  "sounds": [
+   "nameless:boss/hit"
+  ]
+ },
+ "boss.roar": {
+  "sounds": [
+   "nameless:boss/roar"
+  ]
+ },
+ "boss.stun": {
+  "sounds": [
+   "nameless:boss/stun"
+  ]
+ },
+ "disk.take": {
+  "sounds": [
+   "nameless:disk/take"
+  ]
+ },
+ "glitch.burst": {
+  "sounds": [
+   "nameless:glitch/burst1",
+   "nameless:glitch/burst2"
+  ]
+ },
+ "glitch.error": {
+  "sounds": [
+   "nameless:glitch/error"
+  ]
+ },
+ "jumpscare.hit": {
+  "sounds": [
+   "nameless:jumpscare/hit"
+  ]
+ },
+ "jumpscare.laugh": {
+  "sounds": [
+   "nameless:jumpscare/laugh"
+  ]
+ },
+ "jumpscare.ring": {
+  "sounds": [
+   "nameless:jumpscare/ring"
+  ]
+ },
+ "jumpscare.riser": {
+  "sounds": [
+   "nameless:jumpscare/riser"
+  ]
+ },
+ "jumpscare.scream1": {
+  "sounds": [
+   "nameless:jumpscare/scream1"
+  ]
+ },
+ "jumpscare.scream2": {
+  "sounds": [
+   "nameless:jumpscare/scream2"
+  ]
+ },
+ "jumpscare.scream3": {
+  "sounds": [
+   "nameless:jumpscare/scream3"
+  ]
+ },
+ "jumpscare.shriek": {
+  "sounds": [
+   "nameless:jumpscare/shriek"
+  ]
+ },
+ "jumpscare.sting": {
+  "sounds": [
+   "nameless:jumpscare/sting"
+  ]
+ },
+ "menu.ambient": {
+  "sounds": [
+   {
+    "name": "nameless:menu/ambient",
+    "stream": true
+   }
+  ]
+ },
+ "menu.click": {
+  "sounds": [
+   "nameless:menu/click"
+  ]
+ },
+ "menu.error1": {
+  "sounds": [
+   "nameless:menu/error1"
+  ]
+ },
+ "menu.error2": {
+  "sounds": [
+   "nameless:menu/error2"
+  ]
+ },
+ "menu.error3": {
+  "sounds": [
+   "nameless:menu/error3"
+  ]
+ },
+ "monster.crawl": {
+  "sounds": [
+   "nameless:monster/crawl"
+  ]
+ },
+ "monster.hurt": {
+  "sounds": [
+   "nameless:monster/hurt"
+  ]
+ },
+ "monster.run_step": {
+  "sounds": [
+   "nameless:monster/run_step1",
+   "nameless:monster/run_step2",
+   "nameless:monster/run_step3"
+  ]
+ },
+ "monster.scream_far": {
+  "sounds": [
+   "nameless:monster/scream_far"
+  ]
+ },
+ "monster.step": {
+  "sounds": [
+   "nameless:monster/step1",
+   "nameless:monster/step2",
+   "nameless:monster/step3"
+  ]
+ },
+ "music.boss1": {
+  "sounds": [
+   {
+    "name": "nameless:music/boss1",
+    "stream": true
+   }
+  ]
+ },
+ "music.boss2": {
+  "sounds": [
+   {
+    "name": "nameless:music/boss2",
+    "stream": true
+   }
+  ]
+ },
+ "music.box_broken": {
+  "sounds": [
+   "nameless:music/box_broken"
+  ]
+ },
+ "music.box_fragment": {
+  "sounds": [
+   "nameless:music/box_fragment"
+  ]
+ },
+ "music.box_full": {
+  "sounds": [
+   "nameless:music/box_full"
+  ]
+ },
+ "music.chase": {
+  "sounds": [
+   {
+    "name": "nameless:music/chase",
+    "stream": true
+   }
+  ]
+ },
+ "music.ending_bad": {
+  "sounds": [
+   {
+    "name": "nameless:music/ending_bad",
+    "stream": true
+   }
+  ]
+ },
+ "music.ending_good": {
+  "sounds": [
+   {
+    "name": "nameless:music/ending_good",
+    "stream": true
+   }
+  ]
+ },
+ "music.glitch": {
+  "sounds": [
+   {
+    "name": "nameless:music/glitch1",
+    "stream": true
+   },
+   {
+    "name": "nameless:music/glitch2",
+    "stream": true
+   },
+   {
+    "name": "nameless:music/glitch3",
+    "stream": true
+   }
+  ]
+ },
+ "music.title": {
+  "sounds": [
+   "nameless:music/title"
+  ]
+ },
+ "nameless.breath": {
+  "sounds": [
+   "nameless:nameless/breath"
+  ]
+ },
+ "nameless.creak": {
+  "sounds": [
+   "nameless:nameless/creak1",
+   "nameless:nameless/creak2"
+  ]
+ },
+ "nameless.growl": {
+  "sounds": [
+   "nameless:nameless/growl"
+  ]
+ },
+ "nameless.knock_one": {
+  "sounds": [
+   "nameless:nameless/knock_one"
+  ]
+ },
+ "nameless.knock_stone": {
+  "sounds": [
+   "nameless:nameless/knock_stone"
+  ]
+ },
+ "nameless.knock_wood": {
+  "sounds": [
+   "nameless:nameless/knock_wood"
+  ]
+ },
+ "nameless.moan": {
+  "sounds": [
+   "nameless:nameless/moan1",
+   "nameless:nameless/moan2"
+  ]
+ },
+ "nameless.run": {
+  "sounds": [
+   "nameless:nameless/run"
+  ]
+ },
+ "nameless.vanish": {
+  "sounds": [
+   "nameless:nameless/vanish"
+  ]
+ },
+ "nameless.whisper": {
+  "sounds": [
+   "nameless:nameless/whisper1",
+   "nameless:nameless/whisper2",
+   "nameless:nameless/whisper3",
+   "nameless:nameless/whisper4",
+   "nameless:nameless/whisper5",
+   "nameless:nameless/whisper6"
+  ]
+ },
+ "pc.boot": {
+  "sounds": [
+   "nameless:pc/boot"
+  ]
+ },
+ "pc.click": {
+  "sounds": [
+   "nameless:pc/click"
+  ]
+ },
+ "pc.error": {
+  "sounds": [
+   "nameless:pc/error"
+  ]
+ },
+ "pc.key": {
+  "sounds": [
+   "nameless:pc/key1",
+   "nameless:pc/key2",
+   "nameless:pc/key3"
+  ]
+ },
+ "scare.scream1": {
+  "sounds": [
+   "nameless:scare/scream1"
+  ]
+ },
+ "scare.scream2": {
+  "sounds": [
+   "nameless:scare/scream2"
+  ]
+ },
+ "scare.slam": {
+  "sounds": [
+   "nameless:scare/slam"
+  ]
+ },
+ "scare.static": {
+  "sounds": [
+   "nameless:scare/static"
+  ]
+ },
+ "scare.stinger1": {
+  "sounds": [
+   "nameless:scare/stinger1"
+  ]
+ },
+ "scare.stinger2": {
+  "sounds": [
+   "nameless:scare/stinger2"
+  ]
+ },
+ "world.bars_crack": {
+  "sounds": [
+   "nameless:world/bars_crack1",
+   "nameless:world/bars_crack2"
+  ]
+ },
+ "world.bars_hit": {
+  "sounds": [
+   "nameless:world/bars_hit1",
+   "nameless:world/bars_hit2",
+   "nameless:world/bars_hit3"
+  ]
+ },
+ "world.door_creak": {
+  "sounds": [
+   "nameless:world/door_creak"
+  ]
+ },
+ "world.drip": {
+  "sounds": [
+   "nameless:world/drip"
+  ]
+ },
+ "world.footsteps": {
+  "sounds": [
+   "nameless:world/footsteps1",
+   "nameless:world/footsteps2"
+  ]
+ },
+ "world.gear": {
+  "sounds": [
+   "nameless:world/gear"
+  ]
+ },
+ "world.heartbeat": {
+  "sounds": [
+   "nameless:world/heartbeat"
+  ]
+ },
+ "world.lantern": {
+  "sounds": [
+   "nameless:world/lantern"
+  ]
+ },
+ "world.memory": {
+  "sounds": [
+   "nameless:world/memory"
+  ]
+ },
+ "world.page": {
+  "sounds": [
+   "nameless:world/page"
+  ]
+ },
+ "world.rumble": {
+  "sounds": [
+   "nameless:world/rumble"
+  ]
+ },
+ "world.steps_deepslate": {
+  "sounds": [
+   "nameless:world/steps_deepslate1",
+   "nameless:world/steps_deepslate2"
+  ]
+ },
+ "world.steps_grass": {
+  "sounds": [
+   "nameless:world/steps_grass1",
+   "nameless:world/steps_grass2"
+  ]
+ },
+ "world.steps_gravel": {
+  "sounds": [
+   "nameless:world/steps_gravel1",
+   "nameless:world/steps_gravel2"
+  ]
+ },
+ "world.steps_sand": {
+  "sounds": [
+   "nameless:world/steps_sand1",
+   "nameless:world/steps_sand2"
+  ]
+ },
+ "world.steps_snow": {
+  "sounds": [
+   "nameless:world/steps_snow1",
+   "nameless:world/steps_snow2"
+  ]
+ },
+ "world.steps_stone": {
+  "sounds": [
+   "nameless:world/steps_stone1",
+   "nameless:world/steps_stone2"
+  ]
+ },
+ "world.steps_wood": {
+  "sounds": [
+   "nameless:world/steps_wood1",
+   "nameless:world/steps_wood2"
+  ]
+ },
+ "world.steps_wool": {
+  "sounds": [
+   "nameless:world/steps_wool1",
+   "nameless:world/steps_wool2"
+  ]
+ },
+ "world.teleport": {
+  "sounds": [
+   "nameless:world/teleport"
+  ]
+ },
+ "world.tick": {
+  "sounds": [
+   "nameless:world/tick"
+  ]
+ },
+ "world.unlock": {
+  "sounds": [
+   "nameless:world/unlock"
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+scoreboard players set #cPage bz.var 1
+give @a minecraft:written_book{title:'Edmund\'s Journal 1/4',author:"Edmund Crowe",pages:['{"text":"If you are reading this, someone is living here again."}','{"text":"My name is Edmund Crowe. I was a cartographer. I write everything down, because I forget."}','{"text":"Every night I hear three knocks. Always three. Do not look for where they come from."}','{"text":"And if you see someone standing there, watching: do not stare back. The longer you see him, the more he IS."}']} 1
+execute as @a at @s run playsound nameless:world.page player @s ~ ~ ~ 1.0 1.0

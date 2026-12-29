@@ -1,0 +1,56 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/phantom_membrane"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 169
+   },
+   "model": "nameless:item/pb_run0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 170
+   },
+   "model": "nameless:item/pb_run1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 171
+   },
+   "model": "nameless:item/pb_run2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 172
+   },
+   "model": "nameless:item/pb_run3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 173
+   },
+   "model": "nameless:item/pb_run4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 174
+   },
+   "model": "nameless:item/pb_run5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 175
+   },
+   "model": "nameless:item/pb_run6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 176
+   },
+   "model": "nameless:item/pb_run7"
+  }
+ ]
+}

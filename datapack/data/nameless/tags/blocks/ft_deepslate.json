@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#nameless:st_deepslate",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_dsbricks",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_dstiles",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_tuff",
+   "required": false
+  }
+ ]
+}

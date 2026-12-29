@@ -1,0 +1,200 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/chest_minecart"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 26
+   },
+   "model": "nameless:item/nb_idle"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 27
+   },
+   "model": "nameless:item/nb_walk0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 28
+   },
+   "model": "nameless:item/nb_walk1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 29
+   },
+   "model": "nameless:item/nb_walk2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 30
+   },
+   "model": "nameless:item/nb_walk3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 39
+   },
+   "model": "nameless:item/nb_reach"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 40
+   },
+   "model": "nameless:item/nb_swipe"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 41
+   },
+   "model": "nameless:item/nb_knock0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 42
+   },
+   "model": "nameless:item/nb_knock1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 43
+   },
+   "model": "nameless:item/nb_hide"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 44
+   },
+   "model": "nameless:item/nb_point"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 45
+   },
+   "model": "nameless:item/nb_peek_l"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 46
+   },
+   "model": "nameless:item/nb_peek_r"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 47
+   },
+   "model": "nameless:item/nb_kneel"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 48
+   },
+   "model": "nameless:item/nb_crawl0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 49
+   },
+   "model": "nameless:item/nb_crawl1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 50
+   },
+   "model": "nameless:item/nh_normal"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 51
+   },
+   "model": "nameless:item/nh_tilt_l"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 52
+   },
+   "model": "nameless:item/nh_tilt_r"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 53
+   },
+   "model": "nameless:item/nh_scream"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 54
+   },
+   "model": "nameless:item/nh_grin"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 55
+   },
+   "model": "nameless:item/nh_run"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 56
+   },
+   "model": "nameless:item/nh_peek_l"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 57
+   },
+   "model": "nameless:item/nh_peek_r"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 58
+   },
+   "model": "nameless:item/nh_kneel"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 59
+   },
+   "model": "nameless:item/nh_none"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 91
+   },
+   "model": "nameless:item/nb_wave0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 92
+   },
+   "model": "nameless:item/nb_wave1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 93
+   },
+   "model": "nameless:item/nb_walk4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 94
+   },
+   "model": "nameless:item/nb_walk5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 95
+   },
+   "model": "nameless:item/nb_walk6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 96
+   },
+   "model": "nameless:item/nb_walk7"
+  }
+ ]
+}

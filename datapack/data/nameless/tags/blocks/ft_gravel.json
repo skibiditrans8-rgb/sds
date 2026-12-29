@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "#nameless:st_dirt",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_gravel",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_rooted",
+   "required": false
+  },
+  {
+   "id": "#nameless:st_mud",
+   "required": false
+  }
+ ]
+}

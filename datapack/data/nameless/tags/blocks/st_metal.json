@@ -1,0 +1,52 @@
+{
+ "values": [
+  {
+   "id": "minecraft:iron_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:iron_bars",
+   "required": false
+  },
+  {
+   "id": "minecraft:chain",
+   "required": false
+  },
+  {
+   "id": "minecraft:anvil",
+   "required": false
+  },
+  {
+   "id": "minecraft:rail",
+   "required": false
+  },
+  {
+   "id": "minecraft:powered_rail",
+   "required": false
+  },
+  {
+   "id": "minecraft:detector_rail",
+   "required": false
+  },
+  {
+   "id": "minecraft:activator_rail",
+   "required": false
+  },
+  {
+   "id": "minecraft:hopper",
+   "required": false
+  },
+  {
+   "id": "minecraft:cauldron",
+   "required": false
+  },
+  {
+   "id": "minecraft:iron_door",
+   "required": false
+  },
+  {
+   "id": "minecraft:iron_trapdoor",
+   "required": false
+  }
+ ]
+}

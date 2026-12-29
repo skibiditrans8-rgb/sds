@@ -1,0 +1,140 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/echo_shard"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 117
+   },
+   "model": "nameless:item/mb_idle"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 118
+   },
+   "model": "nameless:item/mb_reach"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 119
+   },
+   "model": "nameless:item/mb_swipe"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 120
+   },
+   "model": "nameless:item/mb_walk0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 121
+   },
+   "model": "nameless:item/mb_walk1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 122
+   },
+   "model": "nameless:item/mb_walk2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 123
+   },
+   "model": "nameless:item/mb_walk3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 124
+   },
+   "model": "nameless:item/mb_walk4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 125
+   },
+   "model": "nameless:item/mb_walk5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 126
+   },
+   "model": "nameless:item/mb_walk6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 127
+   },
+   "model": "nameless:item/mb_walk7"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 128
+   },
+   "model": "nameless:item/mb_run0"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 129
+   },
+   "model": "nameless:item/mb_run1"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 130
+   },
+   "model": "nameless:item/mb_run2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 131
+   },
+   "model": "nameless:item/mb_run3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 132
+   },
+   "model": "nameless:item/mb_run4"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 133
+   },
+   "model": "nameless:item/mb_run5"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 134
+   },
+   "model": "nameless:item/mb_run6"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 135
+   },
+   "model": "nameless:item/mb_run7"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 136
+   },
+   "model": "nameless:item/mh_normal"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 137
+   },
+   "model": "nameless:item/mh_tilt_l"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 138
+   },
+   "model": "nameless:item/mh_tilt_r"
+  }
+ ]
+}

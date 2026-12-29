@@ -1,0 +1,2 @@
+execute if score #chapter bz.state matches 10 if score #step bz.state matches 5 if score #br1 bz.var matches 0 if score #bBrCd bz.var matches ..0 unless score #bSt bz.var matches 5..10 run function nameless:boss/light1
+execute if score #chapter bz.state matches 10 if score #step bz.state matches 5 if score #br1 bz.var matches 0 if score #bBrCd bz.var matches 1.. run title @a actionbar {"text":"The embers are still too weak. Wait…","color":"gray"}
