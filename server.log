@@ -1,0 +1,110 @@
+2026-12-29 12:34:08,796 main WARN Advanced terminal features are not available in this environment
+[12:34:08] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[12:34:08] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[12:34:09] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/sds/sds/server/config/fml.toml is not correct. Correcting
+[12:34:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12:34:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12:34:09] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12:34:09] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[12:34:09] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/sds/sds/server/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[12:34:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/sds/sds/server/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[12:34:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/sds/sds/server/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:34:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/sds/sds/server/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:34:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/sds/sds/server/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:34:09] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[12:34:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[12:34:16] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[12:34:16] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[12:34:16] [modloading-worker-0/INFO] [pl.na.ho.NamelessMod/]: Nameless: Java part loaded
+[12:34:17] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12:34:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.3.0 Target: 47.4.32
+[12:34:18] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[12:34:18] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/sds/sds/server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/assets/.mcassetsroot' uses unexpected schema
+[12:34:18] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/sds/sds/server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/data/.mcassetsroot' uses unexpected schema
+[12:34:21] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[12:34:21] [main/INFO] [minecraft/AdvancementList]: Loaded 1272 advancements
+[12:34:21] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[12:34:21] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[12:34:21] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[12:34:21] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[12:34:21] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[12:34:21] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[12:34:22] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:34:22] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[12:34:22] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:34:22] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[12:34:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[12:34:22] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[12:34:23] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[12:34:24] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:24] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 7%
+[12:34:25] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
+[12:34:26] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 19%
+[12:34:26] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+[12:34:27] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 60%
+[12:34:27] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 87%
+[12:34:27] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 4190 ms
+[12:34:27] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.775s)! For help, type "help"
+[12:34:27] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[12:34:29] [Server thread/INFO] [minecraft/MinecraftServer]: There are 0 of a max of 2 players online: 
+[12:34:31] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [0, 0] chunks in minecraft:overworld from [0, 0] to [7, 7] to be force loaded
+[12:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Marker
+[12:34:35] [Server thread/INFO] [minecraft/MinecraftServer]: Set [bz.var] for #d1x to 60
+[12:34:37] [Server thread/INFO] [minecraft/MinecraftServer]: Set [bz.var] for #d1z to 60
+[12:34:39] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 6 block(s)
+[12:34:41] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 65 block(s)
+[12:34:43] [Server thread/INFO] [minecraft/MinecraftServer]: Executed 137 command(s) from function 'nameless:ch12/make1'
+[12:34:45] [Server thread/INFO] [minecraft/MinecraftServer]: #built1 has 1 [bz.var]
+[12:34:47] [Server thread/INFO] [minecraft/MinecraftServer]: Marker has the following entity data: [52.5d, -32.0d, 60.5d]
+[12:34:51] [Server thread/INFO] [minecraft/MinecraftServer]: Set [bz.var] for #d2x to 90
+[12:34:53] [Server thread/INFO] [minecraft/MinecraftServer]: Set [bz.var] for #d2z to 90
+[12:34:55] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 169 block(s)
+[12:34:57] [Server thread/INFO] [minecraft/MinecraftServer]: Executed 139 command(s) from function 'nameless:ch12/make2'
+[12:34:59] [Server thread/INFO] [minecraft/MinecraftServer]: #built2 has 1 [bz.var]
+[12:35:01] [Server thread/INFO] [minecraft/MinecraftServer]: Marker has the following entity data: [102.5d, -32.0d, 102.5d]
+[12:35:03] [Server thread/INFO] [minecraft/MinecraftServer]: Set [bz.var] for #tleft to 5000
+[12:35:05] [Server thread/INFO] [minecraft/MinecraftServer]: Executed 20 command(s) from function 'nameless:ch12/pace'
+[12:35:07] [Server thread/INFO] [minecraft/MinecraftServer]: #pace has 28 [bz.var]
+[12:35:09] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 2 block(s)
+[12:35:11] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Armor Stand
+[12:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Executed 23 command(s) from function 'nameless:fx/cap/smash_now'
+[12:35:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] SMASH_OK
+[12:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: Set [bz.var] for #bPh to 1
+[12:35:19] [Server thread/INFO] [minecraft/MinecraftServer]: Executed 9 command(s) from function 'nameless:boss/fb_make'
+[12:35:21] [Server thread/INFO] [minecraft/MinecraftServer]: Executed 17 command(s) from function 'nameless:boss/fb_step'
+[12:35:23] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 1
+[12:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: #cnt has 1 [bz.var]
+[12:35:29] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 9 entities
+[12:35:46] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[12:35:46] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:35:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:35:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/nameless:threshold
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/nameless:mistwood
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/nameless:archive
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/nameless:collapse
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/nameless:house
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/nameless:missing
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (threshold): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (mistwood): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (archive): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (collapse): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (house): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (missing): All chunks are saved
+[12:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
